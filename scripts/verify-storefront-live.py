@@ -389,13 +389,18 @@ def verify_inquiry_form(opener, site, timeout, exported):
     require(code == 200 and headers.get_content_type() == "text/html" and SearchPage(body).inquiry_mode == "online",
             "Live inquiry form differs from the export")
 
-    label = "GET /api/inquiries"
-    code, headers, body = read(opener, site + "/api/inquiries", timeout)
-    require(code == 405 and tokens(headers, "Allow") == {"post"}, f"{label} did not return a POST-only response")
-    require("noindex" in tokens(headers, "X-Robots-Tag") and "no-store" in tokens(headers, "Cache-Control"),
-            f"{label} must prevent indexing and caching")
-    require(json_response(headers, body, label) == {"error": "method"}, f"{label} returned unexpected data")
-    print("The live inquiry endpoint is deployed and rejects read requests.")
+    endpoints = ["/api/inquiries"]
+    routes = exported / "_routes.json"
+    if routes.is_file() and "/api/content-metrics" in json.loads(routes.read_text()).get("include", []):
+        endpoints.append("/api/content-metrics")
+    for path in endpoints:
+        label = f"GET {path}"
+        code, headers, body = read(opener, site + path, timeout)
+        require(code == 405 and tokens(headers, "Allow") == {"post"}, f"{label} did not return a POST-only response")
+        require("noindex" in tokens(headers, "X-Robots-Tag") and "no-store" in tokens(headers, "Cache-Control"),
+                f"{label} must prevent indexing and caching")
+        require(json_response(headers, body, label) == {"error": "method"}, f"{label} returned unexpected data")
+    print("The live inquiry endpoint is deployed. Verified POST-only routes:", ", ".join(endpoints))
 
 
 def verify_front(opener, site, timeout, exported, *, inquiry=False):

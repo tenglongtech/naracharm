@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
-import worker from './worker.mjs';
+import worker, { fetchRequest } from './worker.mjs';
 
 const origin = 'https://naracharm.com';
 const endpoint = origin + '/api/inquiries';
@@ -46,13 +46,17 @@ const details = {
   message: 'Could you confirm the length? 谢谢',
 };
 
+const guide = '/blog/choosing-openwork-earrings';
+const design = '/products/ink-window-drops';
+const product = '/products/turquoise-sky-bracelet';
+const pages = new Map([[guide, 'guide'], [design, 'design'], [product, 'product']]);
 function submit(env, fields = {}, headers = {}) {
   const body = new URLSearchParams({ ...details, id: crypto.randomUUID(), ...fields });
-  return worker.fetch(new Request(endpoint, {
+  return fetchRequest(new Request(endpoint, {
     method: 'POST',
     headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.10', ...headers },
     body,
-  }), env);
+  }), env, pages);
 }
 
 test('the dashboard view lists the newest unreviewed inquiries and removes a handled record', () => {
@@ -110,4 +114,66 @@ test('limits repeated submissions and returns a service error when D1 is unavail
   sqlite.exec('DROP TABLE inquiries');
   assert.equal((await submit(env)).status, 503);
   assert.equal((await submit({})).status, 503);
+});
+
+function reportEvent(env, fields = {}, headers = {}) {
+  return fetchRequest(new Request(origin + '/api/content-metrics', {
+    method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.20', ...headers },
+    body: new URLSearchParams({ page: guide, event: 'view', channel: 'search', ...fields }),
+  }), env, pages);
+}
+
+test('aggregates canonical reading paths and separates the analytics rate limit from inquiry slots', async () => {
+  const { env, sqlite } = fixture();
+  assert.equal((await reportEvent(env)).status, 204);
+  assert.equal((await reportEvent(env, { event: 'click', destination: design })).status, 204);
+  for (const invalid of [{ channel: 'person@example.invalid' }, { page: '/blog/private-person' },
+    { page: guide + '?query=test' }, { event: 'click', destination: '/checkout' }, { event: 'newsletter' }]) {
+    assert.equal((await reportEvent(env, invalid)).status, 400);
+  }
+  assert.equal((await reportEvent(env, {}, { 'Sec-GPC': '1' })).status, 204);
+  assert.equal((await reportEvent(env, {}, { Origin: 'https://wrong.example' })).status, 403);
+  sqlite.prepare('UPDATE inquiry_rate SET submissions = 240').run();
+  await reportEvent(env);
+  assert.deepEqual(sqlite.prepare('SELECT event, count FROM content_daily ORDER BY event').all().map(row => [...Object.values(row)]), [
+    ['click_design', 1], ['view', 1],
+  ]);
+  assert.equal((await submit(env, {}, { 'CF-Connecting-IP': '192.0.2.20' })).status, 201);
+});
+
+test('classifies real submissions and attributes at most once to the first reading page', async () => {
+  const { env, sqlite } = fixture();
+  sqlite.exec(schema); // A rerun is safe on an initialized database.
+  const fields = { reading: guide, readingChannel: 'ai', id: crypto.randomUUID(), topic: 'studio' };
+  for (let i = 0; i < 2; i++) assert.equal((await submit(env, fields)).status, 201);
+  assert.equal((await submit(env, { ...fields, message: 'Conflict' })).status, 409);
+  assert.equal((await submit(env, { topic: 'other', message: 'Studio dispatch subscription request from storefront footer.',
+    reading: guide, readingChannel: 'ai' })).status, 201);
+  assert.equal((await submit(env, { ...fields, topic: 'product', id: crypto.randomUUID() }, { DNT: '1' })).status, 201);
+  const rows = sqlite.prepare('SELECT event, count FROM content_daily ORDER BY event').all();
+  assert.deepEqual(rows.map(row => [row.event, row.count]), [['design_inquiry', 1], ['newsletter', 1]]);
+  assert.deepEqual(sqlite.prepare('SELECT outcome, count FROM inquiry_daily_counts ORDER BY outcome').all().map(row => [row.outcome, row.count]),
+    [['design_inquiry', 1], ['newsletter', 1], ['product_inquiry', 1]]);
+  sqlite.exec('DROP TABLE content_daily');
+  assert.equal((await submit(env, { reading: guide, readingChannel: 'ai' })).status, 201);
+});
+
+
+test('attributes successful inquiries only to published destinations of the selected topic', async () => {
+  const { env, sqlite } = fixture();
+  const base = { reading: guide, readingChannel: 'search' };
+  const designSubmission = { ...base, topic: 'studio', piecePath: design, id: crypto.randomUUID() };
+  for (let retry = 0; retry < 2; retry++) assert.equal((await submit(env, designSubmission)).status, 201);
+  assert.equal((await submit(env, { topic: 'product', piecePath: product, readingChannel: 'direct' })).status, 201);
+  assert.equal((await submit(env, { ...base, topic: 'studio', piecePath: product })).status, 201);
+  assert.equal((await submit(env, { ...base, topic: 'product', piecePath: product + '?private=1' })).status, 201);
+  assert.equal((await submit(env, { topic: 'studio', piece: 'Ink Window Drops' })).status, 201);
+  assert.equal((await submit(env, { ...base, topic: 'studio', piecePath: design }, { 'Sec-GPC': '1' })).status, 201);
+  assert.deepEqual(sqlite.prepare('SELECT event,page,destination,channel,count FROM content_daily ORDER BY event,page,destination').all()
+    .map((row) => Object.values(row)), [
+    ['design_inquiry', guide, '', 'search', 1],
+    ['design_inquiry', guide, design, 'search', 1],
+    ['product_inquiry', '', product, 'direct', 1],
+    ['product_inquiry', guide, '', 'search', 1],
+  ]);
 });

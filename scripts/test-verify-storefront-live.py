@@ -245,6 +245,19 @@ class LiveReleaseTest(unittest.TestCase):
             result = self.run_verifier("--exported-site", directory)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("inquiry endpoint is deployed", result.stdout)
+
+            (root / "_routes.json").write_text(json.dumps({
+                "version": 1, "include": ["/api/inquiries", "/api/content-metrics"], "exclude": [],
+            }))
+            missing_metrics = self.run_verifier("--exported-site", directory)
+            self.assertEqual(missing_metrics.returncode, 1)
+            self.assertIn("GET /api/content-metrics", missing_metrics.stderr)
+            self.set_json("/api/content-metrics", {"error": "method"}, {
+                "Allow": "POST", "Cache-Control": "no-store", "X-Robots-Tag": "noindex",
+            }, 405)
+            metrics = self.run_verifier("--exported-site", directory)
+            self.assertEqual(metrics.returncode, 0, metrics.stderr)
+            self.assertIn("/api/content-metrics", metrics.stdout)
             self.assertEqual({method for method, _, _ in self.requests}, {"GET"})
             self.responses[("GET", "/contact")] = (200, {"Content-Type": "text/html"}, form.replace('"online"', '"email"'))
             self.assertIn("Live inquiry form", self.run_verifier("--exported-site", directory).stderr)

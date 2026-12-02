@@ -1,25 +1,30 @@
 import type { ArticleImage, BlogArticle } from './blog-data';
 
-const images: Readonly<Partial<Record<string, ArticleImage>>> = {
+export type EditorialArt = ArticleImage & { study?: { href: string; label: string } };
+
+const images: Readonly<Partial<Record<string, EditorialArt>>> = {
   'tibetan-silver-vs-925-sterling-silver': {
     src: '/editorial/nara-amulet-study.webp',
-    alt: 'Hand-hammered oxidized 925 sterling silver turquoise amulet bracelet and silver lotus beads on carved walnut wood and linen',
+    alt: 'Silver-colored amulet bracelet with a blue-green center and floral beads on wood and linen',
   },
   'natural-turquoise-vs-dyed-howlite-guide': {
-    src: '/editorial/nara-caravan-study.webp',
-    alt: 'Circular hammered silver filigree pendant set with a natural turquoise cabochon over terracotta woven cloth and dark slate',
+    src: '/editorial/turquoise-howlite-specimens.webp',
+    alt: 'Green-and-ochre turquoise from New Mexico and blue-dyed howlite with dark veins from California, both on black backgrounds.',
+    caption: 'Left, turquoise from Santa Fe, photographed by Darla Sondrol (GeoDIL 2384, CC0). Right, blue-dyed howlite from Tick Canyon, photographed by Didier Descouens. The photographs have been resized and arranged for comparison.',
+    credit: { url: 'https://creativecommons.org/licenses/by-sa/4.0/', label: 'Comparison plate · CC BY-SA 4.0' },
   },
   'red-cord-bracelet-meaning-which-wrist': {
     src: '/editorial/cord-and-silver.webp',
-    alt: 'Coiled deep crimson braided silk cord beside a hammered sterling silver lotus bead, turquoise cabochon and brass tweezers',
+    alt: 'Coiled red cord beside a silver-colored floral bead, a blue-green cabochon and tweezers',
   },
   'meaningful-handmade-jewelry-gifts-under-100': {
     src: '/editorial/nara-gift-still-life.webp',
     alt: 'Celadon lotus pendant styled beside a cream note card and warm red ribbon for gifting',
   },
   'bead-size-guide-6mm-vs-8mm-vs-10mm-bracelets': {
-    src: '/editorial/nara-collection-still-life.webp',
-    alt: 'Polished stone bead bracelet with an engraved hammered silver lotus centerpiece on a carved walnut tray',
+    src: '/editorial/bead-diameter-and-fit.webp',
+    alt: '6, 8 and 10 mm beads drawn in proportion, with measuring paths through a straight strand and around a closed bracelet’s inner opening.',
+    caption: 'The bead diameters share one drawing scale. The dashed lines trace two different measurements. Displayed sizes vary by screen.',
   },
   'history-of-gemstone-jewelry': {
     src: '/editorial/senebtisi-collar.webp',
@@ -27,7 +32,23 @@ const images: Readonly<Partial<Record<string, ArticleImage>>> = {
     caption: 'Broad collar of Senebtisi, Egypt, Middle Kingdom, ca. 1850–1775 BCE.',
     credit: { url: 'https://www.metmuseum.org/art/collection/search/544168', label: 'The Met, 08.200.30 · Public Domain' },
   },
-  'choosing-openwork-earrings': { src: '/products/studio/ink-window-drops.webp', alt: 'Dark silver openwork wire earrings casting tall rectangular shadows' },
+  'choosing-openwork-earrings': {
+    src: '/editorial/ink-window-drop-ground-comparison.webp',
+    alt: 'The same Ink Window Drops outline on cream and dark green, with the ear hook, open frame and curled corner marked.',
+    caption: 'One outline traced from the design at the same scale on two backgrounds. The darker ground picks out the pale rim.',
+    study: { href: '/products/ink-window-drops', label: 'View the Ink Window Drops design study' },
+  },
+  'jewelry-for-linen-shirts': {
+    src: '/editorial/linen-weaves-ear-hooks.webp',
+    alt: 'Oval hook earrings on loosely woven ecru linen and tightly woven ivory cloth.',
+    caption: 'Compare the open tip of each ear wire with the spacing between the yarns. A loose weave gives the tip more places to catch.',
+  },
+  'summer-jewelry-styling-crystals': {
+    src: '/products/redesigned/warm-light-pendant-linen-neckline.webp',
+    alt: 'Honey-colored oval pendant resting below a charcoal neckline inside an open flax linen collar.',
+    caption: 'Button the shirt as you wear it. Here the whole oval clears the neckline seam and rests against one color.',
+    study: { href: '/products/warm-light-pendant', label: 'View the Warm Light Pendant design study' },
+  },
   'why-jewelry-looks-different-in-photos': { src: '/editorial/studio-materials.webp', alt: 'Braided cord, silver openwork, a pale green pendant and a red phone charm arranged on linen' },
   'how-to-layer-necklaces-and-bracelets': { src: '/editorial/layering.webp', alt: 'Layered necklaces and bracelets showing balanced spacing, colors and textures' },
   'crystal-jewelry-evening-wear-guide': {

@@ -12,11 +12,32 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 type Params = { params: Promise<{ topic: string }> };
 
-const careTasks = [
-  { slug: 'beaded-jewelry-care-guide', label: 'Check a beaded bracelet' },
-  { slug: 'how-to-clean-crystal-jewelry-safe-methods', label: 'Choose the right cleaner' },
-  { slug: 'summer-solstice-crystal-guide', label: 'Care after sun, sand or swimming' },
-];
+const tasksByTopic: Record<string, { heading: string; guides: { slug: string; label: string }[] }> = {
+  care: {
+    heading: 'Care by task',
+    guides: [
+      { slug: 'beaded-jewelry-care-guide', label: 'Check a beaded bracelet' },
+      { slug: 'how-to-clean-crystal-jewelry-safe-methods', label: 'Choose the right cleaner' },
+      { slug: 'summer-solstice-crystal-guide', label: 'Care after sun, sand or swimming' },
+    ],
+  },
+  materials: {
+    heading: 'Read a material description',
+    guides: [
+      { slug: 'natural-turquoise-vs-dyed-howlite-guide', label: 'Compare turquoise and dyed howlite' },
+      { slug: 'how-to-read-stone-treatment-language', label: 'Check a stone treatment' },
+      { slug: 'matte-vs-polished-beads', label: 'Compare matte and polished finishes' },
+    ],
+  },
+  fit: {
+    heading: 'Find the right proportions',
+    guides: [
+      { slug: 'bead-size-guide-6mm-vs-8mm-vs-10mm-bracelets', label: 'Compare bead sizes on your wrist' },
+      { slug: 'necklace-length-paper-test', label: 'Test a necklace length' },
+      { slug: 'reading-earring-drop-length', label: 'Measure an earring drop' },
+    ],
+  },
+};
 
 export function generateStaticParams() {
   return JOURNAL_TOPICS.map(({ slug }) => ({ topic: slug }));
@@ -41,10 +62,11 @@ export default async function TopicPage({ params }: Params) {
   const articles = getArticlesByCategory(entry.category);
   const featured = articles.find(({ slug }) => slug === entry.featured);
   const art = (featured && editorialArt(featured)) ?? entry.cover;
-  const tasks = topic === 'care' ? careTasks.flatMap(({ slug, label }) => {
+  const taskGroup = tasksByTopic[topic];
+  const tasks = (taskGroup?.guides ?? []).flatMap(({ slug, label }) => {
     const article = articles.find((guide) => guide.slug === slug);
     return article ? [{ article, label }] : [];
-  }) : [];
+  });
   const more = articles.filter(({ slug }) => slug !== featured?.slug && !tasks.some(({ article }) => article.slug === slug));
 
   return (
@@ -76,8 +98,8 @@ export default async function TopicPage({ params }: Params) {
             </article>
           )}
           {tasks.length > 0 && (
-            <section aria-labelledby="care-tasks-title" className="mb-12 border-y border-border py-6 md:py-8">
-              <h2 id="care-tasks-title" className="mb-4 font-display text-3xl">Care by task</h2>
+            <section aria-labelledby="topic-tasks-title" className="mb-12 border-y border-border py-6 md:py-8">
+              <h2 id="topic-tasks-title" className="mb-4 font-display text-3xl">{taskGroup.heading}</h2>
               <ul className="grid gap-3 md:grid-cols-3">
                 {tasks.map(({ article, label }) => (
                   <li key={article.slug}>

@@ -123,13 +123,13 @@
 .textLink:hover,
 .categoryNav a:hover,
 .helpLinks a:hover,
-.journal a:hover {
+.guideLink:hover {
   color: var(--home-red);
 }
 
 .campaign,
 .studioFrame,
-.journalImage,
+.guideThumb,
 .collectionImage {
   position: relative;
   overflow: hidden;
@@ -365,39 +365,46 @@
   font-size: 0.75rem;
 }
 
-.journal {
-  display: grid;
-  gap: 1.5rem;
+.journalSection {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
 }
 
-.journalFeature {
+.guideList {
   display: grid;
+  gap: 0 1.5rem;
+}
+
+.guideLink {
+  display: flex;
+  height: 100%;
+  align-items: center;
   gap: 0.85rem;
-}
-
-.journalImage {
-  aspect-ratio: 2;
-  background-color: #cfbbaa;
-}
-
-.journal h3 {
-  margin-top: 0.35rem;
-  font-size: clamp(1.4rem, 2.3vw, 2.1rem);
-  line-height: 1.17;
-  letter-spacing: -0.025em;
-}
-
-.journalIndex {
+  padding-block: 0.8rem;
   border-top: 1px solid var(--home-line);
 }
 
-.journalIndex a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  border-bottom: 1px solid var(--home-line);
-  padding-block: 1.2rem;
+.guideLink > span {
+  margin-left: auto;
+  color: var(--home-red);
+}
+
+.guideThumb {
+  flex: none;
+  width: clamp(4.6rem, 6vw, 5rem);
+  aspect-ratio: 1;
+  background-color: #eee6d8;
+}
+
+.guideThumb img {
+  object-fit: cover;
+}
+
+.guideLink h3 {
+  margin-top: 0.25rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
 .help {
@@ -536,9 +543,8 @@
     gap: clamp(2rem, 7vw, 7rem);
   }
 
-  .journal {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
+  .guideList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .helpLinks {

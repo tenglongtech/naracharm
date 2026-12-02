@@ -54,7 +54,7 @@ export function ProductPurchase({ product, variant, variants, checkoutEnabled }:
         heritage={product.heritage}
         maxStock={selected.stock}
       /> : (
-        <Link prefetch={false} href={inquiryPath(product.name, selected.sku, selected.name)} className="shop-button">
+        <Link prefetch={false} href={inquiryPath(product.name, selected.sku, selected.name, { type: 'availability', slug: product.slug })} className="shop-button">
           Inquire about this piece <span aria-hidden="true">↗</span>
         </Link>
       )}
@@ -62,8 +62,9 @@ export function ProductPurchase({ product, variant, variants, checkoutEnabled }:
   );
 }
 
-export function ProductMeasurementsLink({ piece, variant, variants, measurements }: {
+export function ProductMeasurementsLink({ piece, slug, variant, variants, measurements }: {
   piece: string;
+  slug: string;
   variant: StorefrontVariant;
   variants?: readonly StorefrontVariant[];
   measurements: string;
@@ -71,7 +72,7 @@ export function ProductMeasurementsLink({ piece, variant, variants, measurements
   const selected = useProductVariant(variant, variants);
 
   return (
-    <Link prefetch={false} href={inquiryPath(piece, selected.sku, selected.name, { type: 'measurements', measurements })}>
+    <Link prefetch={false} href={inquiryPath(piece, selected.sku, selected.name, { type: 'measurements', measurements, slug })}>
       Ask for measurements <span aria-hidden="true">↗</span>
     </Link>
   );

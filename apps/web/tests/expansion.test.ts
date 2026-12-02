@@ -99,9 +99,10 @@ test('illustrated fit guides expose a dedicated image at their existing canonica
   };
   for (const [slug, image] of Object.entries(illustrated)) {
     const entry = entries.get(`/blog/${slug}`);
-    assert.ok(entry, slug);
+    const article = getArticleBySlug(slug);
+    assert.ok(entry && article, slug);
     assert.deepEqual(entry.images, [new URL(`/editorial/${image}.webp`, entry.url).href]);
-    assert.equal(entry.lastModified, '2026-11-19');
+    assert.equal(entry.lastModified, article.updatedAt, slug);
   }
 });
 

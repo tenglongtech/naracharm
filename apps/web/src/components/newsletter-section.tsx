@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { addReadingEntry } from '@/lib/reading-metrics';
 import { siteConfig } from '@/lib/site-config';
 
 function makeUuidV4() {
@@ -38,12 +39,13 @@ export default function NewsletterSection() {
         email: cleaned,
         message: 'Studio dispatch subscription request from storefront footer.',
       });
+      addReadingEntry(body);
       const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString(),
       });
-      if (res.ok || res.status === 409) {
+      if (res.ok) {
         setStatus('done');
         setEmail('');
       } else {

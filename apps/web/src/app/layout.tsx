@@ -1,4 +1,5 @@
 import { siteConfig } from '@/lib/site-config';
+import { ReadingMetrics } from '@/components/reading-metrics';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import '@/styles/globals.css';
@@ -108,6 +109,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased">
         {children}
+        {siteConfig.inquiryFormEnabled && <ReadingMetrics />}
       </body>
     </html>
   );

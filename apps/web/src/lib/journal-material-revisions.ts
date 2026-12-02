@@ -1,11 +1,11 @@
 import type { BlogArticle } from './blog-data';
 
-type Revision = Omit<BlogArticle, 'author' | 'updatedAt' | 'keywords' | 'readingTime'>;
+type Revision = Omit<BlogArticle, 'author' | 'updatedAt' | 'keywords' | 'readingTime'> & { updatedAt?: string };
 
 function revise(article: Revision): BlogArticle {
   const words = article.content.flatMap(({ body }) => body).join(' ').split(/\s+/).length;
   return {
-    ...article, author: 'Nara Charm', updatedAt: '2026-11-19', keywords: [],
+    ...article, author: 'Nara Charm', updatedAt: article.updatedAt ?? '2026-11-19', keywords: [],
     readingTime: `${Math.max(2, Math.ceil(words / 190))} min read`,
   };
 }
@@ -89,25 +89,25 @@ export const JOURNAL_MATERIAL_REVISIONS: BlogArticle[] = [
     ],
   }),
   revise({
-    slug: 'summer-jewelry-styling-crystals', publishedAt: '2026-07-20', category: 'Styling',
+    slug: 'summer-jewelry-styling-crystals', publishedAt: '2026-07-20', updatedAt: '2026-12-02', category: 'Styling',
     title: 'Summer Jewelry Styling with Linen, Stone and Cord',
-    description: 'Try simple warm-weather jewelry combinations with linen, open collars and rolled sleeves, then check fit and movement before heading out.',
+    description: 'Put together a warm-weather outfit around an open neckline, rolled sleeves and the light you will wear it in. Try each combination at home.',
     relatedProducts: ['turquoise-sky-bracelet', 'rose-quartz-bracelet', 'caravan-fusion-necklace'],
     relatedArticles: ['2026-jewelry-trends-beaded-crystal', 'summer-solstice-crystal-guide', 'how-to-layer-necklaces-and-bracelets'],
     editorialLink: '/blog/jewelry-for-linen-shirts',
     sources: [gemCare],
     content: [
-      { heading: 'Try the color beside the fabric', body: [
-        'Lay a blue-green bracelet beside the top you plan to wear. Natural linen can lean gray or golden depending on the weave. Next to cream the stone can look cooler, while a deep charcoal cuff can make the bead outline more noticeable.',
-        'For a soft pink bracelet, compare it with the same fabric at a window and under the light where you dress. Repeat pink in one small detail if you want the jewelry to feel connected to the outfit.',
+      { heading: 'At the neckline, leave the pendant its own patch of color', body: [
+        'Start with an open linen shirt over a plain tank or tee. In the styling illustration the small honey oval of [Warm Light Pendant](/products/warm-light-pendant) rests on the charcoal underlayer. The unbroken field behind it leaves both the top and the bottom of the oval visible. Move the same shape to the shirt edge and the outline crosses two different colors.',
+        'Try the neckline you actually wear. Hold a pendant against the undershirt, sit down, and see whether the shirt closes over it. If it disappears, shift the length or close the shirt and wear the pendant on top.',
       ] },
-      { heading: 'Keep the outline clear at the neckline', body: [
-        'Pick the top first and button it where you normally wear it. Hold a pendant at the place you want the detail to sit. Choose a length that leaves a gap above or below a collar seam so the pendant can rest against one fabric.',
-        'A narrow cord can keep the focus on the pendant. Check the length again while sitting or leaning over, especially with a loose open collar.',
+      { heading: 'At the sleeve, choose where the bracelet sits', body: [
+        'Roll one cuff and leave the other loose. A narrow cord can peek out beneath a loose sleeve, while a bracelet with a broad front is easier to see against a bare forearm. Try holding a cool blue-green accent beside the cuff and then closer to the hand. Watch which position survives when you reach for your bag.',
+        'If the problem is a hook catching in the weave, see the [linen and ear-hook comparison](/blog/jewelry-for-linen-shirts) for a closer look at the fabric.',
       ] },
-      { heading: 'Try the bracelet with a rolled sleeve', body: [
-        'Fasten one bracelet, roll up your sleeve and bend your wrist. A tall focal bead can catch in a loose cuff. If you add a second piece, choose a low profile where the two meet.',
-        'Give sunscreen time to dry before putting jewelry on. If you plan to swim or spend time in sand, pack a small pouch so you can take the pieces off and put them away together.',
+      { heading: 'Before heading out, check the light and your plans', body: [
+        'Stand briefly at the window, then step back into the room. A pale bead can blend into a cream shirt outdoors and regain its edge in shade. Drop the bracelet lower on the sleeve or switch to one clear outline if you want it to stay visible both places.',
+        'Apply sunscreen before putting jewelry on and let it dry. For swimming or a day on the sand, bring a pouch so you can take jewelry off and keep the pieces separate from keys.',
       ] },
     ],
   }),

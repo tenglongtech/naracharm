@@ -15,7 +15,8 @@ import { priceLabel, productCard } from '@/lib/catalog';
 import { absoluteUrl, catalogProductSchema, productSchema, serializeJsonLd } from '@/lib/seo';
 import { variantProductMedia } from '@/lib/product-media';
 import { pageMetadata, productShareImage } from '@/lib/page-metadata';
-import { inquiryPath } from '@/lib/product-inquiry';
+import { designInquiryPath, inquiryPath } from '@/lib/product-inquiry';
+import { materialDetail } from '@/lib/product-copy';
 import { siteConfig } from '@/lib/site-config';
 import { freeShippingFromLabel, RETURN_WINDOW_DAYS, shippingDestinationsLabel, standardShippingLabel } from '@/lib/store-policies';
 import { COLLECTION_EDITORIALS } from '@/lib/collection-editorials';
@@ -114,7 +115,7 @@ export default async function ProductPage({ params }: Params) {
   const sharedMedia = { primaryImage: product.primaryImage, images: product.images.length ? product.images : product.primaryImage ? [product.primaryImage] : [], imageKind: product.imageKind };
   const gallery = variantProductMedia({ ...sharedMedia, availability: product.availability }, product.variant);
   const photoInquiry = !isPreview && gallery.imageKind !== 'photo'
-    ? inquiryPath(product.name, variant.sku, variant.name, { type: 'photo' })
+    ? inquiryPath(product.name, variant.sku, variant.name, { type: 'photo', slug })
     : undefined;
   const variantGallery = !isPreview && product.variant && product.variants?.some(({ photoUrls }) => photoUrls?.length)
     ? { variant: product.variant, variants: product.variants }
@@ -127,7 +128,7 @@ export default async function ProductPage({ params }: Params) {
       <figcaption className={styles.note}>{product.palette ? 'Proposed color palette' : 'Image pending'}</figcaption>
     </figure>
   );
-  const designInquiryHref = `/contact?topic=studio&piece=${encodeURIComponent(product.name)}`;
+  const designInquiryHref = designInquiryPath(product.name, designArticle ? slug : undefined);
   const fit = fitGuides[product.category];
   const category = CATEGORIES.find(({ productType }) => productType === product.category);
   const categoryGuide = !isPreview && category
@@ -177,7 +178,7 @@ export default async function ProductPage({ params }: Params) {
 
           <div className={styles.media}>
             {variantGallery ? (
-              <VariantProductGallery name={product.name} media={sharedMedia} {...variantGallery} fallback={fallback} />
+              <VariantProductGallery name={product.name} slug={slug} media={sharedMedia} {...variantGallery} fallback={fallback} />
             ) : gallery.images.length ? (
               <ProductGallery key={slug} name={product.name} images={gallery.images} kind={gallery.imageKind} preview={isPreview} photoInquiry={photoInquiry} showCaption={!designArticle} />
             ) : <>{fallback}{photoInquiry && <ProductPhotoInquiryLink href={photoInquiry} />}</>}
@@ -232,8 +233,8 @@ export default async function ProductPage({ params }: Params) {
                 <div className={styles.specifications}>
                   {product.materials?.length ? (
                     <details open>
-                      <summary>Materials &amp; details</summary>
-                      <ul>{product.materials.map((item) => <li key={item}>{item.replace(/(\d)(mm|cm)\b/g, '$1 $2')}</li>)}</ul>
+                      <summary>{checkoutEnabled ? 'Materials & details' : 'Design materials & details'}</summary>
+                      <ul>{product.materials.map((item) => <li key={item}>{materialDetail(item)}</li>)}</ul>
                     </details>
                   ) : null}
                   <section id="piece-fit" aria-labelledby="piece-fit-title" className={styles.fitPanel} tabIndex={-1}>
@@ -241,7 +242,7 @@ export default async function ProductPage({ params }: Params) {
                     <p>{fit.note}</p>
                     <div className={styles.fitLinks}>
                       <Link prefetch={false} href={fit.href}>{fit.label} <span aria-hidden="true">↗</span></Link>
-                      <ProductMeasurementsLink piece={product.name} variant={variant} variants={product.variants} measurements={fit.measurements} />
+                      <ProductMeasurementsLink piece={product.name} slug={slug} variant={variant} variants={product.variants} measurements={fit.measurements} />
                     </div>
                   </section>
                   <details>

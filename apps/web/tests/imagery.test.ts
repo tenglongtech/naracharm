@@ -10,12 +10,16 @@ test('shopping items use existing redesigns and each new studio collection gets 
   const products = await getActiveProducts();
   for (const product of products.filter((item) => item.availability !== 'preview')) {
     assert.equal(product.images[0], product.primaryImage, product.slug);
+    if (product.imageKind === 'photo') {
+      assert.ok(searchableProductPhotos(product).length > 0, product.slug);
+      continue;
+    }
+    assert.equal(product.imageKind, 'illustration', product.slug);
     assert.ok(product.primaryImage?.startsWith('/products/redesigned/'), product.slug);
+    assert.ok(new Set(product.images).size >= 3, product.slug + ' needs distinct catalog, detail and styling views');
+    assert.deepEqual(searchableProductPhotos(product), [], product.slug);
     for (const image of product.images) assert.ok(existsSync(resolve('public', image.slice(1))), image);
   }
-  const caravan = products.find(({ slug }) => slug === 'caravan-fusion-necklace');
-  assert.equal(caravan?.images.length, 2);
-  assert.equal(caravan?.imageKind, 'illustration');
   for (const { slug } of STUDIO_SERIES) {
     const lead = products.find((product) => product.collectionSlug === slug);
     assert.equal(lead?.primaryImage, '/products/studio/' + lead?.slug + '.webp');
@@ -33,8 +37,9 @@ test('every studio design has its own illustration without publishing preview pr
       assert.equal(product.imageKind, 'illustration');
       const src = '/products/studio/' + product.slug + '.webp';
       assert.equal(product.primaryImage, src);
-      assert.deepEqual(product.images, [src]);
-      assert.ok(existsSync(resolve('public', src.slice(1))), src);
+      assert.equal(product.images[0], src);
+      assert.equal(new Set(product.images).size, product.images.length, product.slug);
+      for (const image of product.images) assert.ok(existsSync(resolve('public', image.slice(1))), image);
       assert.equal(sources.has(src), false, src);
       assert.deepEqual(searchableProductPhotos(product), []);
       sources.add(src);

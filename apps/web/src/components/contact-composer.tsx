@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { addReadingEntry } from '@/lib/reading-metrics';
 import { useRef, useState, type FormEvent } from 'react';
 
 const topics = {
@@ -49,6 +50,8 @@ export function ContactComposer({ email, supportEmail, submitOnline }: { email: 
         const draft = body.toString();
         if (submission.current?.draft !== draft) submission.current = { draft, id: crypto.randomUUID() };
         body.set('id', submission.current.id);
+        const samePiece = piece && body.get('piece') === piece && selectedTopic === topic;
+        addReadingEntry(body, samePiece ? params.get('piecePath') : null);
         const result = await fetch('/api/inquiries', { method: 'POST', body, signal: controller.signal });
         if (result.ok) {
           const receipt = await result.json();

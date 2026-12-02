@@ -166,7 +166,12 @@ GitHub Actions 的 `Verify static storefront` 在 PR、主分支更新或手动�
 
 ### 站内询价
 
-正式域名的发布包默认包含 `_worker.js` 和 `_routes.json`，询价入口由 Cloudflare Pages 的 `/api/inquiries` 处理。用 `wrangler.toml` 绑定正式环境的 D1 数据库，保留 Pages 项目中的 `INQUIRY_RATE_SECRET` 密钥。将发布包解压至发布目录的 `site/`，再将配置放到 `site/` 的同级目录。配置文件与密钥均应留在公开资产目录之外。
+正式发布包包含处理 `/api/inquiries` 与 `/api/content-metrics` 的 Pages Worker。页面与目标路径白名单由本次静态导出的 sitemap 生成。首轮启用统计时，先将下列幂等 schema 应用到现有 D1 数据库，以保留历史询价并创建汇总表和视图。继续使用 `INQUIRIES` 绑定与生产环境原有的 `INQUIRY_RATE_SECRET`。配置和密钥留在公开资产目录以外。
+
+```sh
+wrangler d1 execute naracharm-inquiries --remote --config cloudflare/inquiries/wrangler.toml --env production --file cloudflare/inquiries/schema.sql
+```
+
 
 ```sh
 staging_dir=$(mktemp -d)
@@ -216,3 +221,21 @@ WHERE id = '在此填入需要标记的询价编号' AND reviewed_at IS NULL;
 - [ ] 先验证 Contabo 发布任务完成迁移，且公网 `/api/health` 返回 HTTP 200 和 `schema: ready`，再切换使用新 API 的前端。
 - [ ] 验证跨源注册、登录、退出、资料修改和支付后订单记录。游客订单通过确认页和订单客服查询。
 - [ ] Cloudflare Pages + Contabo DNS 切换后全链路可用
+
+
+### 内容增长的 28 天复盘
+
+在 Google Search Console 的 **Search results** 中选择 Web 类型，按部署日前 28 个完整日导出查询和页面的曝光、点击、CTR 及平均排名。将品牌词（例如 Nara Charm、Naracharm）单列，分别按材料、尺寸、穿搭及设计页记录。另保存五篇旗舰页的 URL Inspection 结果。Bing Webmaster Tools 的 AI Performance 可导出被引用的页面、次数与检索短语。在表中写明实际导出的日期、时区与数据覆盖范围，留出后台延时，在部署后满 28 个完整日再次导出。资料缺失的周期填“未取得”。[Google 指标说明](https://support.google.com/webmasters/answer/7576553) · [Bing 引用报告](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
+
+Cloudflare D1 的只读查询对比最近两个完整 28 天 UTC 窗口，并排除当前日。上线日单列。如果要比较固定发布窗口，在控制台把 SQL 中的起止日期换成两个明确区间。
+
+```sh
+wrangler d1 execute naracharm-inquiries --remote --config cloudflare/inquiries/wrangler.toml --env production --file cloudflare/inquiries/report.sql
+```
+
+- `inquiry_daily_counts` 由已落库的实际提交汇总，可以统计上线之前的询价。产品询价、设计询价、订阅和其他询价独立计数；工作人员复核的有效商机还需按业务口径统计。
+- `content_daily` 从本次功能上线时开始计数。浏览器在页面可见时上报一次阅读，页面内同一目标的点击每次阅读最多计一次。计数范围包括指南、主题、Stories、系列、索引开放的设计详情及相关编辑入口。普通目录商品可以作为点击目标。
+- `view` 以 `internal` 记录站内浏览。从首页或目录继续阅读时，先在本标签页暂存粗分来源，首个合格阅读页承接该来源；其后的页面浏览计为 internal。外部来源分为 `search`、`ai`、`referral`、`direct`。缺失来源时归入 direct，搜索来源也可能含广告，品牌与非品牌自然点击以 Search Console 为准。
+- 用 `click_design` 与 `view` 求每百次指南浏览产生的设计点击，按相同的指南、日期和来源筛选。一个读者可能打开不同设计，因此该比值可能大于 100。用 `click_guide`、`click_story` 等观察后续阅读。
+- 收件总量看 `inquiry_daily_counts`。其中与内容有关的子集可从 `content_daily` 的 `design_inquiry`、`product_inquiry`、`newsletter` 查看，其中 page 是该标签页 30 分钟活动窗口内的首个阅读入口，destination 是款式详情按钮携带、与所选主题匹配的公开款式路径。即使没有经过文章，从款式发起的询价也可以按 destination 统计；手填、旧链接或变更款名的询价保留原有功能，未确定的来源和目标分别留空。新外部访问会重新开始。原始询价文本、邮箱、订单号、完整来源网址、查询字符串和访客 ID 都不会进入内容汇总表。浏览器选择 Global Privacy Control / Do Not Track 时不发送阅读计数或内容归因。
+- 动态端点正常时，GET 返回 405，允许 POST；可用于无写入的发布验收。计数会受到脚本拦截、浏览器隐私设置、后台自动化及网络波动影响。没有安装采集器的历史日期无法回填阅读次数。

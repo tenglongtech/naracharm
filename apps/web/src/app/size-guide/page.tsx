@@ -19,10 +19,8 @@ const topics = [
 ];
 
 const wristChart = [
-  ['Petite / Small', '14.0 – 15.0 cm', '5.5 – 5.9 in', 'Snug stretch strand or adjustable sliding cord'],
-  ['Standard / Medium', '15.5 – 17.0 cm', '6.1 – 6.7 in', 'Fits most standard 6 mm & 8 mm elastic bracelets'],
-  ['Relaxed / Large', '17.5 – 19.0 cm', '6.9 – 7.5 in', 'Adjustable braided cord or larger inner circumference'],
-];
+  [14, '5.5'], [15, '5.9'], [16, '6.3'], [17, '6.7'], [18, '7.1'], [19, '7.5'],
+] as const;
 
 const necklaceChart = [
   ['16 in', '40 – 41 cm', 'Base of neck / collar', 'Small pendants & open button-down collars'],
@@ -73,32 +71,28 @@ export default function SizeGuidePage() {
               <ol>
                 <li>Wrap a flexible tape or a strip of paper around the spot where you want the bracelet to sit. Keep it flat against the skin without pulling tight.</li>
                 <li>Mark the overlap and measure that length. Use this wrist circumference to compare the product’s stated fit range.</li>
-                <li>Check the fastening. A stretch bracelet needs to pass over the hand. For an adjustable cord, compare its smallest and largest closed sizes with your wrist.</li>
+                <li>Check the fastening. A stretch bracelet needs to pass over the hand. For a sliding cord, ask for its smallest closed inside circumference and the maximum opening that must pass over your hand.</li>
               </ol>
               <div className="mt-5 overflow-x-auto border border-border bg-bg">
                 <table className="w-full border-collapse text-left text-xs sm:text-sm">
-                  <caption className="sr-only">Wrist circumference conversion and bracelet fit chart</caption>
+                  <caption className="sr-only">Bare wrist circumference converted from centimeters to approximate inches</caption>
                   <thead>
                     <tr className="border-b border-border bg-surface text-ink">
-                      <th scope="col" className="px-3 py-2.5 font-semibold">Fit range</th>
-                      <th scope="col" className="px-3 py-2.5 font-semibold">Wrist (cm)</th>
-                      <th scope="col" className="px-3 py-2.5 font-semibold">Wrist (in)</th>
-                      <th scope="col" className="px-3 py-2.5 font-semibold">Recommended style</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">Bare wrist (cm)</th>
+                      <th scope="col" className="px-3 py-2.5 font-semibold">Approx. inches</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border text-muted">
-                    {wristChart.map(([fit, cm, inches, style]) => (
-                      <tr key={fit}>
-                        <td className="px-3 py-2.5 font-medium text-ink">{fit}</td>
-                        <td className="px-3 py-2.5 tabular-nums">{cm}</td>
-                        <td className="px-3 py-2.5 tabular-nums">{inches}</td>
-                        <td className="px-3 py-2.5">{style}</td>
+                    {wristChart.map(([cm, inches]) => (
+                      <tr key={cm}>
+                        <th scope="row" className="px-3 py-2.5 font-medium tabular-nums text-ink">{cm} cm</th>
+                        <td className="px-3 py-2.5 tabular-nums">{inches} in</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className={styles.fitExample}>For a wrist measuring 16 cm (6.3 in), a listing that fits wrists from 15.5 to 17 cm includes your measurement. Compare <Link href="/blog/bead-size-guide-6mm-vs-8mm-vs-10mm-bracelets" className="text-brand underline underline-offset-4">6 mm, 8 mm and 10 mm bead sizes</Link> when deciding how a strand will sit beside a watch.</p>
+              <p className={styles.fitExample}>These are bare wrist measurements. Compare yours with the maker’s stated wrist range, or measure the closed inside circumference of a bracelet you already like. Compare <Link href="/blog/bead-size-guide-6mm-vs-8mm-vs-10mm-bracelets" className="text-brand underline underline-offset-4">6 mm, 8 mm and 10 mm bead sizes</Link> when deciding how a strand will sit beside a watch.</p>
               <Link href="/blog/bracelet-size-guide-how-to-measure" className={styles.textLink}>See how to measure your wrist <span aria-hidden="true">↗</span></Link>
             </div>
           </section>

@@ -573,7 +573,7 @@ def audit(root, site_url=None, api_origin=None, archive=None, previous_sitemap=N
         routes = root / "_routes.json"
         worker = root / "_worker.js"
         if not worker.is_file() or not routes.is_file() or json.loads(routes.read_text()) != {
-            "version": 1, "include": ["/api/inquiries"], "exclude": [],
+            "version": 1, "include": ["/api/inquiries", "/api/content-metrics"], "exclude": [],
         }:
             problems.add("Online inquiry form is missing its scoped Cloudflare worker")
         for route, topic in (("/shipping", "order"), ("/returns", "returns")):

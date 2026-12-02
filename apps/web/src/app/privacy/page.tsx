@@ -18,7 +18,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated={siteConfig.inquiryFormEnabled ? 'November 2026' : 'June 2026'}
+      updated={siteConfig.inquiryFormEnabled ? 'December 2026' : 'June 2026'}
       intro="This policy explains what information we collect, why, and how we protect it."
       sections={[
         {
@@ -46,6 +46,7 @@ export default function PrivacyPage() {
             'To process and ship your orders, and to contact you about them.',
             'To send you updates and offers, only if you have subscribed. You can unsubscribe at any time.',
             'To improve our products, website, and customer service.',
+            ...(siteConfig.inquiryFormEnabled ? ['We count visits to guides and design pages, links readers follow, and successful inquiries and subscriptions. Daily counts use public page paths and broad referral categories. Your tab can retain the first reading page for 30 minutes after your last navigation to connect it to an inquiry. We honor Global Privacy Control and Do Not Track for this optional measurement.'] : []),
           ],
         },
         {

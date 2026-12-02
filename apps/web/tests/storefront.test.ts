@@ -7,7 +7,7 @@ import sitemap from '../src/app/sitemap';
 import robots from '../src/app/robots';
 import { giftSelections } from '../src/lib/gift-selections';
 import { applyLiveOffer } from '../src/lib/storefront-offer';
-import { inquiryPath } from '../src/lib/product-inquiry';
+import { designInquiryPath, inquiryPath } from '../src/lib/product-inquiry';
 import type { StorefrontProduct } from '../src/lib/storefront';
 import { designArticles, seriesEditorial } from '../src/lib/studio-editorial';
 import { STUDIO_PREVIEWS } from '../src/lib/studio-listings';
@@ -24,6 +24,17 @@ test('catalog listings keep descriptive product markup and open an inquiry for t
   assert.equal(path.pathname, '/contact');
   assert.equal(path.searchParams.get('piece'), 'Jade & silver');
   assert.match(path.searchParams.get('message') ?? '', /Wide.*SKU\+2/);
+});
+
+test('only explicit product and indexed design CTAs carry a canonical destination', () => {
+  const path = (relative: string) => new URL(relative, 'https://naracharm.com').searchParams.get('piecePath');
+  for (const type of ['availability', 'photo'] as const) {
+    assert.equal(path(inquiryPath('A display name', 'SKU-2', 'Standard', { type, slug: 'item-with-its-own-slug' })), '/products/item-with-its-own-slug');
+  }
+  assert.equal(path(inquiryPath('Different display name', 'SKU-2', 'Wide', { type: 'measurements', measurements: 'length', slug: 'item-with-its-own-slug' })), '/products/item-with-its-own-slug');
+  assert.equal(path(designInquiryPath('Ink Window Drops', 'ink-window-drops')), '/products/ink-window-drops');
+  assert.equal(path(designInquiryPath('Unindexed design')), null);
+  assert.equal(path(inquiryPath('Someone typed this')), null);
 });
 
 test('photo inquiries ask for the selected piece and variant without implying stock', () => {

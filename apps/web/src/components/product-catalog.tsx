@@ -10,6 +10,8 @@ import {
 import { CATEGORIES } from '@/lib/categories';
 import { siteConfig } from '@/lib/site-config';
 import { ProductTile } from './product-tile';
+import { searchReading, type ReadingEntry } from '@/lib/journal-search';
+import { ReadingSearchResults } from './reading-search-results';
 import styles from './product-catalog.module.css';
 
 const locationChanged = 'naracharm:catalog-location';
@@ -74,9 +76,10 @@ type Props = {
   products: CatalogProduct[];
   collections: { slug: string; name: string; kind?: 'studio' }[];
   defaultView?: 'catalog' | 'all';
+  readingIndex?: ReadingEntry[];
 };
 
-export function ProductCatalog({ products, collections, defaultView = 'all' }: Props) {
+export function ProductCatalog({ products, collections, defaultView = 'all', readingIndex }: Props) {
   const defaultCatalogOnly = defaultView === 'catalog';
   const location = useSyncExternalStore(subscribeCatalogLocation, catalogLocation, initialLocation);
   const [facetOpen, setFacetOpen] = useState(false);
@@ -94,6 +97,9 @@ export function ProductCatalog({ products, collections, defaultView = 'all' }: P
     [location, collectionSlugs, maxPages, defaultCatalogOnly],
   );
   const matches = useMemo(() => filterProducts(products, filters), [products, filters]);
+  const query = filters.query.trim();
+  const readingMatches = useMemo(() => readingIndex ? searchReading(readingIndex, query) : [], [readingIndex, query]);
+  const topics = useMemo(() => readingIndex?.filter((entry) => entry.label === 'Journal topic') ?? [], [readingIndex]);
   const visible = matches.slice(0, pages * catalogPageSize);
   const availability = filters.inStock ? 'stock' : filters.catalogOnly ? 'catalog' : filters.previewsOnly ? 'preview' : 'all';
   const defaultAvailability = defaultCatalogOnly ? 'catalog' : 'all';
@@ -157,19 +163,34 @@ export function ProductCatalog({ products, collections, defaultView = 'all' }: P
     setCopyResult({ location, message });
   }
 
+  const searchField = (
+    <label className={styles.search}>
+      {readingIndex ? 'Search guides, designs and jewelry' : 'Search jewelry'}
+      <input
+        id="catalog-search-input" type="search" value={filters.query} maxLength={catalogQueryLimit}
+        onChange={(event) => updateQuery(event.target.value)}
+        onBlur={() => { editingQuery.current = false; }}
+        placeholder={readingIndex ? 'Try wrist size, dyed howlite or a piece name' : 'Try silver bracelets or an item code'}
+      />
+    </label>
+  );
+
   return (
-    <section aria-label="Jewelry catalog">
+    <section aria-label={readingIndex ? 'Site search' : 'Jewelry catalog'}>
       <Suspense fallback={null}><CatalogLocationObserver /></Suspense>
+      {readingIndex && (
+        <>
+          <div className={styles.siteSearch}>{searchField}</div>
+          {query && <p role="status" className={styles.searchSummary}>
+            {readingMatches.length ? `${readingMatches.length} journal ${readingMatches.length === 1 ? 'result' : 'results'}` : 'No matching guides or topics'}
+            {' · '}{resultCount || 'No matching pieces'}
+          </p>}
+          <ReadingSearchResults matches={readingMatches} query={query} topics={topics} />
+          <h2 className={styles.piecesTitle}>Jewelry &amp; studio designs</h2>
+        </>
+      )}
       <div className={styles.tools}>
-        <label className={styles.search}>
-          Search jewelry
-          <input
-            id="catalog-search-input" type="search" value={filters.query} maxLength={catalogQueryLimit}
-            onChange={(event) => updateQuery(event.target.value)}
-            onBlur={() => { editingQuery.current = false; }}
-            placeholder="Try silver bracelets or an item code"
-          />
-        </label>
+        {!readingIndex && searchField}
         <div role="group" aria-label="Catalog view" className={styles.availability}>
           {availabilityOptions.map(({ value, label }) => (
             <button key={value} type="button" aria-pressed={availability === value} onClick={() => update({ inStock: value === 'stock', catalogOnly: value === 'catalog', previewsOnly: value === 'preview' })}>{label}</button>
@@ -221,8 +242,8 @@ export function ProductCatalog({ products, collections, defaultView = 'all' }: P
         </ul>
       )}
       <div className={styles.resultBar}>
-        <p role="status" ref={resultSummary} tabIndex={-1} className={styles.resultSummary}>
-          {resultCount || 'No results'}{matches.length > visible.length && <> · Showing {visible.length}</>}
+        <p role={readingIndex && query ? undefined : 'status'} ref={resultSummary} tabIndex={-1} className={styles.resultSummary}>
+          {resultCount || (readingIndex ? 'No matching pieces' : 'No results')}{matches.length > visible.length && <> · Showing {visible.length}</>}
         </p>
         <div className={styles.resultActions}>
           {(hasFilters || pages > 1) && <button type="button" onClick={copyLink}>Copy link</button>}
@@ -244,9 +265,9 @@ export function ProductCatalog({ products, collections, defaultView = 'all' }: P
             />
           ))}
         </div>
-      ) : (
+      ) : readingMatches.length ? null : (
         <div className={styles.empty}>
-          <h2>No pieces match these filters</h2>
+          <h2>{readingIndex && query ? 'No matching results' : 'No pieces match these filters'}</h2>
           <p>{hasMatchingFilters
             ? 'Clear your search and filters to see more pieces in this view.'
             : 'Try browsing all pieces.'}</p>

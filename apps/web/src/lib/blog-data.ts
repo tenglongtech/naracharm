@@ -265,76 +265,37 @@ const legacyArticles: BlogArticle[] = [
   // ═══════════════════════════════════════════════════════════════
   {
     slug: 'tibetan-jewelry-symbols-meaning',
-    title: 'Tibetan Jewelry Symbols & Meanings: A Guide to Sacred Adornment',
-    description: 'Explore the meaning behind Tibetan jewelry symbols — the lotus, endless knot, turquoise, and Dzi beads. Learn what these sacred symbols mean and why they\'re worn.',
-    keywords: ['tibetan jewelry meaning', 'tibetan bracelet meaning', 'tibetan symbols', 'endless knot meaning', 'lotus meaning jewelry', 'dzi bead meaning', 'tibetan silver'],
+    title: 'Tibetan Jewelry Symbols and Amulets: How to Read a Motif',
+    description: 'Explore three documented Himalayan objects to see how an endless knot, a ritual shell and an amulet box gain meaning from their place and use.',
+    keywords: ['Tibetan jewelry symbols', 'gau amulet box meaning', 'endless knot motif'],
     category: 'Symbolism',
     author: 'Nara Charm',
-    publishedAt: '2026-06-30',
-    updatedAt: '2026-11-19',
-    readingTime: '7 min read',
+    publishedAt: '2026-06-30', updatedAt: '2026-12-02', readingTime: '2 min read',
     relatedProducts: ['tibetan-amulet-925-bracelet'],
     relatedArticles: ['turquoise-meaning-protection-stone', 'tibetan-prayer-beads-mala-meaning', 'endless-knot-meaning'],
+    sources: [
+      { title: 'Rubin Museum — An Auspicious Painting, Tara Protecting from the Eight Fears', url: 'https://rubinmuseum.org/an-auspicious-painting/' },
+      { title: 'Metropolitan Museum of Art — Ritual Conch Shell Trumpet, object 2022.302', url: 'https://www.metmuseum.org/art/collection/search/883955' },
+      { title: 'Rubin Museum, Project Himalayan Art — James Gentry on a gau box and its contents', url: 'https://rubinmuseum.org/projecthimalayanart/essays/amulet-box-gau-with-its-contents/' },
+    ],
     content: [
-      {
-        heading: 'Why Tibetan Jewelry Is Different',
-        body: [
-          'Tibetan jewelry is unlike jewelry from any other tradition. At the roof of the world — where the air is thin, the sky presses close, and the landscape is vast and unforgiving — every object made by hand must justify the effort of its making.',
-          'This means Tibetan jewelry is never purely decorative. Each piece carries meaning, blessing, or protection. Symbols are not chosen for aesthetics alone — they are chosen for what they do, for the spiritual power they are believed to hold.',
-          'If you wear Tibetan jewelry, you are carrying a tradition that has been shaped by altitude, faith, and centuries of devotion.',
-        ],
-      },
-      {
-        heading: 'The Most Common Tibetan Jewelry Symbols',
-        body: [
-          '**The Lotus (Padma)** — The lotus is one of the most important symbols in Tibetan Buddhism. It represents purity — specifically, the ability to rise above difficult circumstances (represented by mud) and bloom into something beautiful. A piece of jewelry with a lotus is a reminder that you can grow through hardship.',
-          '**The Endless Knot (Shriovatsa)** — This intricate, interwoven knot symbolizes the interdependence of all things. It has no beginning and no end, representing the infinite nature of wisdom and compassion. It is one of the Eight Auspicious Symbols of Buddhism.',
-          '**The Dharma Wheel (Dharmachakra)** — The wheel represents the teachings of the Buddha and the cycle of spiritual growth. Its eight spokes correspond to the Noble Eightfold Path.',
-          '**The Conch Shell (Dungkar)** — The conch symbolizes the spreading of truth and the deep, far-reaching sound of the Dharma. It is often used as a trumpet in Tibetan ceremonies.',
-          '**The Vajra (Dorje)** — The vajra, or "diamond thunderbolt," symbolizes the indestructible nature of wisdom and the power to cut through ignorance. It is a symbol of spiritual authority.',
-        ],
-      },
-      {
-        heading: 'Turquoise in Tibetan Jewelry',
-        body: [
-          'Turquoise is the most important stone in Tibetan jewelry — so important that it is almost inseparable from Tibetan identity. As we explore in our [turquoise meaning guide](/blog/turquoise-meaning-protection-stone), Tibetans consider turquoise a piece of the sky that fell to earth.',
-          'In Tibetan jewelry, turquoise is:',
-          '- Given to children at birth for protection and good fortune',
-          '- Set into silver rings, bracelets, and pendants',
-          '- Combined with coral (red) to represent the union of sky and earth',
-          '- Worn throughout life and often buried with the deceased',
-          'No piece of Tibetan jewelry feels complete without at least one turquoise stone.',
-        ],
-      },
-      {
-        heading: 'Dzi Beads: The Most Mysterious Tibetan Stone',
-        body: [
-          'Dzi beads are perhaps the most mysterious and coveted item in Tibetan jewelry. These agate beads, with distinctive eyes or line patterns, are believed to be of divine origin — some traditions say they were dropped by gods, others that they were insects turned to stone.',
-          'Dzi beads are worn for protection, good fortune, and spiritual power. The number of "eyes" on a Dzi bead carries specific meanings:',
-          '- **1-eye Dzi**: clarity, brilliance, and success',
-          '- **3-eye Dzi**: wealth, health, and longevity',
-          '- **9-eye Dzi**: the most coveted — ultimate protection and good fortune',
-          'Authentic ancient Dzi beads can sell for tens of thousands of dollars. Modern Dzi-style beads are more affordable but still carry the symbolic meaning.',
-        ],
-      },
-      {
-        heading: 'Tibetan Silver vs. Sterling Silver',
-        body: [
-          'When shopping for Tibetan jewelry, you\'ll often see "Tibetan silver" — but this is different from sterling silver:',
-          '**Sterling silver (925)** is 92.5% pure silver, a globally recognized standard.',
-          '**Tibetan silver** is a traditional alloy that historically contained silver, but modern "Tibetan silver" is often a mix of copper, nickel, and other metals with a silver-like appearance.',
-          'Check the metal listed for each component, including the pendant, spacers and fastenings. See the materials and size listed on our [Tibetan-Inspired Silver Amulet Bracelet](/products/tibetan-amulet-925-bracelet).',
-        ],
-      },
-      {
-        heading: 'How to Choose Tibetan Jewelry',
-        body: [
-          'When choosing Tibetan jewelry for its spiritual meaning:',
-          '**Look for symbols that resonate.** Choose a lotus for growth, an endless knot for connection, turquoise for protection. Let the meaning guide you.',
-          '**Check the materials.** Ask which component contains the stated stone or metal. The appearance of a matrix or a silver-colored finish is a starting point for questions about the listing.',
-          '**Respect the tradition.** Tibetan symbols are sacred. Wear them with awareness of their meaning, not just as fashion.',
-        ],
-      },
+      { heading: 'An endless knot in its setting', body: [
+        'In a painting from Kham in southeastern Tibet, dated to the late nineteenth or early twentieth century, Tara holds eight auspicious symbols. The Rubin Museum identifies the endless knot among the objects held in her left hands. Open the [painting record](https://rubinmuseum.org/an-auspicious-painting/) and follow the objects around the figure. The knot belongs to a particular group in this image.',
+        'On a pendant, trace the line through each crossing. A maker may cite this emblem, or may simply have folded a cord to create an attractive outline. Asking which image the designer worked from is more informative than assigning a fixed meaning to every loop.',
+      ] },
+      { heading: 'A conch can be an instrument as well as a motif', body: [
+        'The Metropolitan Museum of Art records a nineteenth-century Tibetan [conch-shell trumpet](https://www.metmuseum.org/art/collection/search/883955), object 2022.302. The shell and its silver, turquoise and coral fittings form a 22 cm musical instrument. The record identifies those materials on this particular object.',
+        'Look for the same shell shape in the painting. In one instance it is an object held by the figure, in the other the shell itself is the instrument. In a contemporary earring the outline might simply suggest a spiral. What the object does changes how its form should be read.',
+      ], image: {
+        src: '/editorial/tibetan-conch-met-2022-302.webp', width: 980, height: 853,
+        alt: 'A conch trumpet with an open shell mouth, relief-decorated silver fittings and turquoise and coral accents',
+        caption: 'Ritual Conch Shell Trumpet, Tibet, nineteenth century. The shell mouth remains visible within the decorated fitting. Object 2022.302.',
+        credit: { label: 'The Metropolitan Museum of Art, public domain', url: 'https://www.metmuseum.org/art/collection/search/883955' },
+      } },
+      { heading: 'What is inside a gau?', body: [
+        'A gau is a portable amulet box. In the [Project Himalayan Art study](https://rubinmuseum.org/projecthimalayanart/essays/amulet-box-gau-with-its-contents/), James Gentry documents a box made in Kathmandu in the first decade of the twenty-first century. Inside were pills and a diagram wrapped with colored cords. The contents and the account of how they were used tell us more than the shape of its case.',
+        'For a contemporary piece, look at whether it actually opens, whether the maker names a source, and how the front is framed. Our [studio story about a silver-colored outline](/stories/silver-that-remembers) describes a modern design choice. For a question about metal composition, use the [component-by-component silver guide](/blog/tibetan-silver-vs-925-sterling-silver).',
+      ] },
     ],
   },
 

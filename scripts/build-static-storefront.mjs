@@ -1,10 +1,11 @@
 import { spawn } from 'node:child_process';
-import { cp, mkdir, mkdtemp, rename, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, rename, rm, symlink } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { packageContentWorker } from './package-content-worker.mjs';
 import { buildStaticImages } from './build-static-images.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
@@ -162,10 +163,8 @@ try {
   await run(process.execPath, [nextCli, 'build', '--webpack'], { cwd: stagedWeb, env }, 'Static storefront build');
   const generated = join(stagedWeb, 'out');
   if (env.NEXT_PUBLIC_INQUIRY_FORM_ENABLED === 'true') {
-    await Promise.all([
-      cp(join(repo, 'cloudflare/inquiries/worker.mjs'), join(generated, '_worker.js')),
-      writeFile(join(generated, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/inquiries'], exclude: [] }) + '\n'),
-    ]);
+    await packageContentWorker(generated, join(repo, 'cloudflare/inquiries/worker.mjs'),
+      join(stagedWeb, 'src/data/products.json'));
   }
   if (archive) {
     await run('python3', [

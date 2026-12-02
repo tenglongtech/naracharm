@@ -35,7 +35,7 @@ export type CatalogProduct = Pick<StorefrontProduct,
   'slug' | 'name' | 'description' | 'heritage' | 'materials' | 'category' | 'collectionSlug' | 'collectionName'
   | 'basePriceCents' | 'compareAtPriceCents' | 'primaryImage' | 'availability' | 'stock' | 'isFeatured'
   | 'imageKind' | 'palette'
-> & { sku?: string; variant?: Pick<CatalogVariant, 'photoUrls'>; variants?: CatalogVariant[] };
+> & { studyTitle?: string; sku?: string; variant?: Pick<CatalogVariant, 'photoUrls'>; variants?: CatalogVariant[] };
 
 export function catalogEntry(product: StorefrontProduct): CatalogProduct {
   const {
@@ -72,7 +72,7 @@ export function filterProducts<T extends CatalogProduct>(products: T[], filters:
     if (variant || !query.length) return true;
     const categoryName = CATEGORIES.find(({ productType }) => productType === product.category)?.name;
     const searchable = words([
-      product.name, product.description, product.category, categoryName, product.heritage, product.collectionName, product.sku,
+      product.name, product.studyTitle, product.description, product.category, categoryName, product.heritage, product.collectionName, product.sku,
       ...(product.materials ?? []),
       ...(product.variants?.flatMap(({ name, sku }) => [name, sku]) ?? []),
     ].join(' '));
@@ -102,7 +102,7 @@ export function productCard(product: CatalogProduct) {
     isPreview,
     isIllustration: !variantPhoto && product.imageKind === 'illustration',
     palette: product.palette,
-    tag: isPreview ? 'Design preview' : product.stock <= 0 ? 'Sold out' : null,
+    tag: product.studyTitle ? 'Design study' : isPreview ? 'Design preview' : product.stock <= 0 ? 'Sold out' : null,
   };
 }
 

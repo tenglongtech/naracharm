@@ -6,8 +6,7 @@ import { ProductTile } from '@/components/product-tile';
 import NewsletterSection from '@/components/newsletter-section';
 import { getActiveProducts, getAllCollections } from '@/lib/storefront';
 import { productCard } from '@/lib/catalog';
-import { getArticleBySlug } from '@/lib/blog-data';
-import { editorialArt } from '@/lib/editorial-art';
+import { getArticleBySlug, isPublishedGuide } from '@/lib/blog-data';
 import { COLLECTION_EDITORIALS } from '@/lib/collection-editorials';
 import { CATEGORIES } from '@/lib/categories';
 import { siteConfig } from '@/lib/site-config';
@@ -22,15 +21,15 @@ const campaignAlt = 'Red stone beads, a hammered silver pendant and a green drop
 
 export const metadata = pageMetadata({
   title: 'Nara Charm | Heritage-Inspired Jewelry & Phone Charms',
-  description: 'Shop Nara Charm bracelets, pendants, earrings and phone charms. Explore craft-inspired designs and practical guides to fit, materials and care.',
+  description: 'Explore heritage-inspired jewelry designs and practical guides to bead sizes, stone treatments, openwork earrings and everyday care from Nara Charm.',
   path: '/',
   image: { url: campaignImage, width: 1536, height: 1024, alt: campaignAlt },
 });
 
 const homeGuides = [
-  'tibetan-silver-vs-925-sterling-silver',
-  'natural-turquoise-vs-dyed-howlite-guide',
-  'meaningful-handmade-jewelry-gifts-under-100',
+  { slug: 'choosing-openwork-earrings', question: 'How do openwork earrings look against dark hair?', image: '/products/studio/ink-window-drops.webp' },
+  { slug: 'natural-turquoise-vs-dyed-howlite-guide', question: 'Can you identify turquoise from a photo?', image: '/editorial/turquoise-geodil-2384.webp' },
+  { slug: 'bead-size-guide-6mm-vs-8mm-vs-10mm-bracelets', question: 'How do 6, 8 and 10 mm beads fit the same wrist?', image: '/editorial/fit-wrist-paper-strip.webp' },
 ];
 const featuredPieces = [
   'caravan-fusion-necklace',
@@ -61,8 +60,10 @@ export default async function HomePage() {
   const markedFeatured = products.filter((product) => product.isFeatured);
   const curated = featuredPieces.flatMap((slug) => products.filter((product) => product.slug === slug));
   const featured = [...new Set([...curated, ...markedFeatured, ...products])].slice(0, 8);
-  const [leadArticle, ...otherArticles] = homeGuides.map(getArticleBySlug).filter((article) => article !== undefined);
-  const leadArt = leadArticle && editorialArt(leadArticle);
+  const guides = homeGuides.flatMap(({ slug, question, image }) => {
+    const article = getArticleBySlug(slug);
+    return article && isPublishedGuide(article) ? [{ article, question, image }] : [];
+  });
   const website = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -84,9 +85,9 @@ export default async function HomePage() {
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>Heritage-inspired jewelry</p>
             <h1 id="home-title" className={styles.heroTitle}>Rooted in craft. <em>Worn close.</em></h1>
-            <p className={styles.heroDescription}>Carved stone, worked silver and woven cord. Small-batch jewelry inspired by the craft traditions of Asia.</p>
+            <p className={styles.heroDescription}>Carved stone, worked silver and woven cord. Explore the shapes, materials and craft traditions behind our jewelry designs.</p>
             <div className={styles.heroLinks}>
-              <Link prefetch={false} href="/shop" className={styles.primaryLink}>Shop jewelry <Arrow /></Link>
+              <Link prefetch={false} href="/blog" className={styles.primaryLink}>Explore the guides <Arrow /></Link>
               <Link prefetch={false} href="/collections" className={styles.textLink}>Browse collections <Arrow diagonal /></Link>
             </div>
           </div>
@@ -95,7 +96,27 @@ export default async function HomePage() {
           </figure>
         </section>
 
-        <section className={styles.trustBar} aria-label="Studio assurances">
+        {guides.length > 0 && (
+          <section className={`${styles.shell} ${styles.journalSection}`} aria-labelledby="home-journal">
+            <div className={styles.sectionHeading}>
+              <h2 id="home-journal">The Nara Journal</h2>
+              <Link prefetch={false} href="/blog" className={styles.textLink}>All guides <Arrow diagonal /></Link>
+            </div>
+            <ul className={styles.guideList}>
+              {guides.map(({ article, question, image }) => (
+                <li key={article.slug}>
+                  <Link prefetch={false} href={`/blog/${article.slug}`} className={styles.guideLink}>
+                    <div className={styles.guideThumb}><Image src={image} alt="" fill sizes="(max-width: 767px) 74px, 80px" /></div>
+                    <div><p className={styles.kicker}>{article.category}</p><h3>{question}</h3></div>
+                    <Arrow diagonal />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {siteConfig.checkoutEnabled && <section className={styles.trustBar} aria-label="Studio assurances">
           <ul className={`${styles.shell} ${styles.trustList}`}>
             <li>
               <strong>Small-batch craft</strong>
@@ -114,7 +135,7 @@ export default async function HomePage() {
               <span>Straightforward returns on eligible pieces</span>
             </li>
           </ul>
-        </section>
+        </section>}
 
         <section className={styles.shop} aria-labelledby="home-shop">
           <div className={`${styles.shell} ${styles.section}`}>
@@ -186,36 +207,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {leadArticle && (
-          <section className={`${styles.shell} ${styles.section}`}>
-            <div className={styles.sectionHeading}>
-              <h2>The Nara Journal</h2>
-              <Link prefetch={false} href="/blog" className={styles.textLink}>Browse the journal <Arrow diagonal /></Link>
-            </div>
-            <div className={styles.journal}>
-              <Link prefetch={false} href={`/blog/${leadArticle.slug}`} className={styles.journalFeature}>
-                {leadArt && <div className={styles.journalImage}><Image src={leadArt.src} alt={leadArt.alt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" /></div>}
-                <div>
-                  <p className={styles.kicker}>{leadArticle.category}</p>
-                  <h3>{leadArticle.title}</h3>
-                </div>
-              </Link>
-              <ul className={styles.journalIndex}>
-                {otherArticles.map((article) => (
-                  <li key={article.slug}>
-                    <Link prefetch={false} href={`/blog/${article.slug}`}>
-                      <div>
-                        <p className={styles.kicker}>{article.category}</p>
-                        <h3>{article.title}</h3>
-                      </div>
-                      <Arrow diagonal />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
         <div className={styles.help}>
           <nav aria-label="Shopping help" className={`${styles.shell} ${styles.helpLinks}`}>
             <Link prefetch={false} href="/gift-guide">Choose a jewelry gift <Arrow diagonal /></Link>

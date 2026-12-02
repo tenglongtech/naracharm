@@ -9,7 +9,7 @@ type Guide = [
 const care: Guide[] = [
   ['how-to-store-textile-jewelry', 'How to Store Ribbon and Textile Jewelry', 'Keep ribbon jewelry from getting crushed, snagged or tangled between wears.', '/collections/river-silk',
     ['jewelry-after-a-rain-shower', 'packing-jewelry-for-a-weekend', 'everyday-jewelry-care-storage'],
-    ['Give the folds space', 'Lay ribbon earrings flat on plain tissue with the hooks pointed away from the folded ends. For a longer cord, make a loose oval instead of folding it to fit a tiny box. A sharp bend tends to show in the same place the next time you wear it.'],
+    ['Give the folds space', 'Lay ribbon earrings flat on plain tissue with the hooks pointed away from the folded ends. For a longer cord, make a loose oval instead of folding it to fit a tiny box. A sharp bend tends to show in the same place the next time you wear it. On [Pale Current Necklace](/products/pale-current-necklace), the broad ribbon narrows into cord at both ends. A roomy curve leaves that change in width visible. The [studio ribbon study](/stories/silk-that-holds-the-light) shows what a fold contributes to the shape.'],
     ['Separate fabric and hardware', 'Use one compartment per piece if a metal cap can press against a second ribbon. Keep pins and chains in a neighboring pocket. If a fabric piece got damp, leave it out in shade until dry before putting it back.'],
     ['Notice a change before wearing', 'Check the place where fabric enters any cap or loop. If threads move independently of the fitting, set the piece aside and ask whether it can be repaired.']],
   ['prevent-necklace-tangles', 'How to Keep Fine Necklaces from Tangling', 'Store delicate chains and pendants so the chain stays free of its clasp and neighboring pieces.', '/collections/necklaces',
@@ -55,19 +55,14 @@ const care: Guide[] = [
 ];
 
 const styling: Guide[] = [
-  ['choosing-openwork-earrings', 'How to Choose Openwork Earrings', 'Evaluate openings, silhouette and movement before choosing a wirework or cutout earring.', '/collections/ink-silver',
-    ['reading-earring-drop-length', 'what-negative-space-does-in-jewelry', 'miao-silver-filigree-tradition'],
-    ['See the design against two backgrounds', 'Fine lines almost disappear over hair of a similar tone. Look at a picture over light and dark backgrounds, or hold a comparable pair against your neckline. The shapes left empty should still be easy to see.'],
-    ['Check where the lines end', 'Touch points near the collar or glasses can make a long earring awkward to wear. Use the listed drop length and compare it with a familiar pair, especially if you wear scarves.'],
-    ['Give an outline room', 'When the earring has a busy internal pattern, a plain collar keeps the overall shape legible. For a simpler hoop or window shape, a ribbed shirt may offer just enough background texture.']],
   ['how-to-style-two-textures-of-jewelry', 'How to Wear Two Jewelry Textures Together', 'Pair a clear focal finish with a quieter background finish in a cord, stone or metal combination.', '/collections/caravan-colors',
     ['how-to-layer-necklaces-and-bracelets', 'matte-vs-polished-beads', 'color-contrast-in-heritage-inspired-jewelry'],
-    ['Choose a contrast you can see', 'Put a fine braided bracelet next to one smooth metal-colored curve. In the same shade, the textures stand out; with different colors, repeat one of those colors in clothing so the two pieces feel related.'],
+    ['Choose a contrast you can see', 'Put a fine braided bracelet next to one smooth metal-colored curve. In the same shade, the textures stand out; with different colors, repeat one of those colors in clothing so the two pieces feel related. Follow the fine weave of [Indigo Crossing Bracelet](/products/indigo-crossing-bracelet) to the broad copper-colored oval. The [Caravan Colors studio story](/stories/where-the-caravan-meets) explores that meeting point.'],
     ['Leave a break between busy details', 'Two pieces with moving parts can touch every time you change hand position. Put a plain band between a focal bead and a charm only if the stack still has room, or wear them on opposite wrists.'],
     ['Try the combination in daylight', 'A high shine that looks subtle under indoor light can dominate in direct sun. Check the set from arm’s length where the clothing and jewelry are visible together.']],
   ['jewelry-for-a-boat-neck', 'Jewelry to Wear with a Boat Neck', 'Work with a wide neckline using earrings, a longer pendant or a clean horizontal detail.', '/collections/necklaces',
     ['necklace-length-paper-test', 'how-to-compare-pendant-widths', 'how-to-layer-necklaces'],
-    ['Begin with the shoulder line', 'A boat neck gives you an uninterrupted line across the collarbones. A pair of open earrings leaves that line alone. Try a shorter pair with thick knits and a more defined drop with a flat fabric.'],
+    ['Begin with the shoulder line', 'A boat neck gives you an uninterrupted line across the collarbones. A pair of open earrings leaves that line alone. Try a shorter pair with thick knits and a more defined drop with a flat fabric. The three shallow arcs of [Silver Trace Necklace](/products/silver-trace-necklace) echo a boat neck. Compare the gap between its lowest arc and the seam as you sit.'],
     ['Place a pendant beyond the edge', 'If the pendant lands right at the edge of the neckline, it can catch and turn. Try a chain that places it visibly below the edge, then sit and bend forward to see how long it hangs.'],
     ['Repeat the shape selectively', 'A shallow curve makes a good companion to a wide opening. A narrow vertical drop adds direction when the rest of the outfit has strong horizontal lines.']],
   ['small-pendants-for-button-downs', 'How to Wear a Small Pendant with a Button-Down Shirt', 'Place a pendant between open collar points and keep the chain comfortable under the fabric.', '/collections/necklaces',
@@ -83,13 +78,13 @@ const styling: Guide[] = [
   ['bracelets-with-a-watch', 'How to Wear a Bracelet with a Watch', 'Build a balanced wrist pairing while giving the watch case and bracelet room to move.', '/collections/bracelets',
     ['jewelry-for-work-professional-crystal-guide', 'fit-with-wide-bracelet-beads', 'bracelet-size-guide-how-to-measure'],
     ['Find the watch’s natural position', 'With your watch fastened, bend the wrist and reach for something. Note the gap left on either side of the case. Try one narrow bracelet in the space that remains, then repeat the same movement.'],
-    ['Choose the contact surfaces', 'A textile band usually makes a quieter visual companion than beads beside a metal case. If the two pieces rub or you hear them knock, put the bracelet on the other wrist.'],
+    ['Choose the contact surfaces', 'A textile band usually makes a quieter visual companion than beads beside a metal case. If the two pieces rub or you hear them knock, put the bracelet on the other wrist. The upright accent on [Slate Gate Bracelet](/products/slate-gate-bracelet) gives you a specific point to compare with a watch case when checking clearance.'],
     ['Tie the colors together', 'Repeat a stitch color, the metal tone of the buckle or one detail on the watch face. Try matching just one of these before you consider adding a second bracelet.']],
-  ['jewelry-for-linen-shirts', 'How to Style Jewelry with Linen', 'Use clear silhouettes and simple fastenings around an airy, textured linen weave.', '/collections/jade-and-paper',
+  ['jewelry-for-linen-shirts', 'Jewelry for Linen Shirts: Weave, Hooks and Collar Clearance', 'Compare the same open ear hook beside fine and loose linen. Check thread spacing, collar height and snag points before wearing a favorite piece.', '/collections/jade-and-paper',
     ['earth-tone-jewelry-pairing', 'small-pendants-for-button-downs', 'summer-jewelry-styling-crystals'],
-    ['Set a clear edge against the weave', 'A small round stone-colored pendant stands out over fine rumpled linen. For a coarser weave, try a drop earring with a larger outer shape rather than details that disappear into the texture.'],
-    ['Check for catching', 'Slide the sleeve past the jewelry when getting dressed. If a wire join pulls on threads, move the piece outside the cuff or choose a smoother curve for that outfit.'],
-    ['Look at the base color in daylight', 'Natural-colored linen can lean toward cream, gray or a little green. Try the pendant by the window to see which tones it shares with the garment.']],
+    ['Compare the two weaves', 'Look at the spaces around the hook in the comparison. On the coarser cloth the openings between yarns are easier to see. A narrow tip that meets an opening can catch when you turn or remove the shirt. On fine linen, the tighter weave forms a smoother backdrop for the same outline. The photograph compares shapes and spacing. Whether a particular hook will snag depends on its tip and angle.'],
+    ['Try the shirt with a familiar pair', 'Button the shirt as you usually wear it and hold the collar upright, then fold it down. Wearing a familiar pair, turn gently toward each shoulder and watch in a mirror. Check where the lowest edge sits in relation to each collar point. Stop if a thread catches. A closed stud or shorter drop gives a loose, high collar more space.'],
+    ['Choose a detail the cloth lets you see', 'The narrow curl on [Ink Window Drops](/products/ink-window-drops) can appear broken up against a strongly textured weave. Try it with the hair tucked back on one side so that the lower edge clears the collar. For a pendant, let its face meet a solid patch of shirt between the buttons. See the [summer outfit guide](/blog/summer-jewelry-styling-crystals) for changing the neckline and sleeve through the day.']],
   ['shorter-drops-for-high-collars', 'Choosing Drop Earrings for a High Collar', 'Find a drop length that leaves space above a standing collar, scarf or thick knit.', '/collections/earrings',
     ['reading-earring-drop-length', 'earrings-for-glasses', 'how-to-choose-lightweight-earrings'],
     ['Measure the visible space', 'Put on the top and use a paper strip to compare the distance from the piercing to the top edge of the collar. Turn your head before measuring again; the usable space can be different at the shoulder.'],
@@ -126,16 +121,16 @@ const material: Guide[] = [
     ['Confirm the material separately', 'A matte-looking image tells you about the surface and lighting. Ask for the name of the material and any finish or coating if you need the information for cleaning or wear.']],
   ['what-jade-tone-means', 'What Does Jade-Tone Mean on a Jewelry Listing?', 'Read jade-tone as a color description and learn which details establish what a pendant or bead is made of.', '/collections/jade-and-paper',
     ['jade-meaning-stone-of-wisdom', 'how-to-read-stone-treatment-language', 'how-to-compare-pendant-widths'],
-    ['Read the exact label', 'A jade-tone green describes appearance. If you are shopping for a named stone, look for the material name in the specifications as well as any information about treatment or composition. An attractive green alone leaves the material open.'],
+    ['Read the exact label', 'A jade-tone green describes appearance. If you are shopping for a named stone, look for the material name in the specifications as well as any information about treatment or composition. An attractive green alone leaves the material open. See how our [Paper Moon design story](/stories/jade-that-listens) uses a celadon edge to describe a color choice.'],
     ['Compare the piece in ordinary light', 'Look for pictures in daylight and on a neutral surface. Dark inclusions, cloudy areas and a highly even color each describe what you can see. They give you a better idea of the look than one edited campaign image.'],
     ['Ask a concrete question', 'Send the specific name or listing and ask whether the pendant is jadeite, nephrite or another named material. Ask for the information that accompanies the actual item if the distinction matters for a gift.']],
   ['how-to-choose-turquoise-color-jewelry', 'How to Choose Turquoise-Colored Jewelry', 'Compare blue-green shades and read the listing for the underlying material before buying.', '/collections/plateau-palette',
     ['turquoise-meaning-protection-stone', 'amazonite-meaning-courage-truth', 'aquamarine-meaning-courage-calm'],
     ['Decide which blue-green you want', 'Put a light sky blue and a darker green-blue beside the pieces you already wear. The pale shade stands out against indigo; a deeper one can stay distinct beside cream, rust or pale green.'],
-    ['Read color and material separately', 'Turquoise-colored jewelry may be made with several different materials. Look for the seller’s specific material statement and any description of coloring or stabilization. Check product-level photographs when the exact appearance matters.'],
+    ['Read color and material separately', 'Turquoise-colored jewelry may be made with several different materials. Look for the seller’s specific material statement and any description of coloring or stabilization. Check product-level photographs when the exact appearance matters. The [turquoise and dyed howlite comparison](/blog/natural-turquoise-vs-dyed-howlite-guide) shows the questions that separate a color name from a material disclosure.'],
     ['Choose a finish that fits your wardrobe', 'A broad polished oval can be the center of a simple necklace. Several small beads break the color into smaller notes. Decide which reads better with your usual necklines or sleeves.']],
   ['silver-color-vs-sterling', 'Silver-Colored vs. Sterling Silver Jewelry', 'Understand what color, finish and material labels each tell you about an earring or finding.', '/collections/earrings',
-    ['miao-silver-filigree-tradition', 'what-to-do-with-a-loose-earring-hook', 'how-to-clean-crystal-jewelry-safe-methods'],
+    ['tibetan-silver-vs-925-sterling-silver', 'what-to-do-with-a-loose-earring-hook', 'how-to-clean-crystal-jewelry-safe-methods'],
     ['Identify the component named', 'A listing may refer to the color of the main design and list a different material for hooks or clasps. Read both. For earrings in particular, ask about the post or wire that touches the piercing.'],
     ['Ask what is solid or coated', 'A seller may specify sterling silver, a plated base or an unspecified silver-colored finish. If the description stops at appearance, ask which description applies to the piece you plan to order.'],
     ['Choose care by the actual finish', 'A cloth can change a darkened surface or wear a decorative coating. Ask which care method the maker recommends before polishing.']],
@@ -146,7 +141,7 @@ const material: Guide[] = [
     ['Keep the listing with the gift', 'Save the material line or include a short care note with a gift. Whoever wears it later should have the same piece-specific information you had when selecting it.']],
   ['translucent-vs-opaque-jewelry', 'Translucent and Opaque Beads in Everyday Jewelry', 'See how cloudy and solid-color beads change against different clothing and lighting.', '/collections/stone-spectrum',
     ['matte-vs-polished-beads', 'rose-quartz-vs-rhodonite-love-stone', 'clear-quartz-meaning-master-healer'],
-    ['Check more than a backlit image', 'A translucent bead may show more variation with window light behind it. Look at the same piece front-lit so you can imagine it against a sleeve. An opaque bead often keeps a clearer silhouette in both positions.'],
+    ['Check more than a backlit image', 'A translucent bead may show more variation with window light behind it. Look at the same piece front-lit so you can imagine it against a sleeve. An opaque bead often keeps a clearer silhouette in both positions. In [Honey Prism Pendant](/products/honey-prism-pendant), narrow faces break the highlights into bands. Trace the outside edge first to see how much of that effect comes from the silhouette.'],
     ['Try a light and dark background', 'A smoky transparent bead can deepen in color against navy. A pale opaque bead can leave a stronger edge. If you shop mainly for color, ask for an image on a neutral background rather than trying to infer it from velvet or saturated props.'],
     ['Think about the scale', 'Small transparent accents provide quiet interruptions in a solid row. Larger cloudy beads can make the variation the center of the design.']],
   ['how-to-read-bead-size-online', 'How to Read Bead Sizes in Online Jewelry Listings', 'Visualize the scale of round beads and spacers before choosing a bracelet.', '/collections/bracelets',
@@ -170,7 +165,7 @@ const fit: Guide[] = [
   ['how-to-read-a-bracelet-closure', 'How to Choose a Bracelet Closure', 'Compare elastic loops, sliding knots and clasps for the way you put on and wear jewelry.', '/collections/steppe-lines',
     ['bracelet-size-guide-how-to-measure', 'checking-elastic-bracelet-wear', 'how-to-choose-bracelet-by-personality'],
     ['Decide how you fasten it', 'A sliding knot is useful when you regularly loosen the loop to take it off. A fixed clasp makes the bracelet open completely and can need two hands to close. Try the motion on a piece you already own before choosing.'],
-    ['Measure the opening as well as the wrist', 'For an adjustable loop, ask how wide it opens over your hand as well as how small it can sit on the wrist. For a fixed clasp, ask what bracelet length the maker recommends for your measured wrist.'],
+    ['Measure the opening as well as the wrist', 'For an adjustable loop, ask how wide it opens over your hand as well as how small it can sit on the wrist. For a fixed clasp, ask what bracelet length the maker recommends for your measured wrist. The fold on [Long Horizon Braid](/products/long-horizon-braid) is a design detail. Ask separately which portion of a finished bracelet actually opens.'],
     ['Think about the tail and knot', 'A long tail can catch when you type or pull a sleeve over your hand. Check where the knot normally sits and whether you can tuck the tail after fastening.']],
   ['necklace-length-paper-test', 'How to Test Necklace Length with a Piece of String', 'Try the drop of a necklace at home before you choose a chain or pendant length.', '/size-guide',
     ['how-to-compare-pendant-widths', 'how-to-layer-necklaces', 'small-pendants-for-button-downs'],
@@ -196,7 +191,7 @@ const fit: Guide[] = [
     ['how-to-choose-lightweight-earrings', 'shorter-drops-for-high-collars', 'earrings-for-glasses'],
     ['Find the measurement origin', 'Ask whether the stated length starts at the top of the hook, the piercing or the point where the decoration starts. A photograph next to a ruler can make the convention clear.'],
     ['Hold a paper outline beside your ear', 'Cut a strip at the stated total length and hold it near the piercing. Look in a mirror from the front and side. You can see whether the end lands at the jaw or the collar.'],
-    ['Account for movement', 'An articulated earring may swing a little wider than the paper strip. If you think it could touch a collar or the arm of your glasses, try a shorter or narrower profile.']],
+    ['Account for movement', 'An articulated earring may swing a little wider than the paper strip. If you think it could touch a collar or the arm of your glasses, try a shorter or narrower profile. In [Orchid Ribbon Drops](/products/orchid-ribbon-drops), the widest part of the ribbon sits below a cap. Check both that point and the bottom of the fold against your collar.']],
   ['choosing-phone-charm-length', 'Short Loop or Long Strap? Choosing a Phone Charm Length', 'Choose a charm length for pockets, bags and daily handling.', '/collections/phone-charms',
     ['does-my-phone-case-fit-a-charm', 'phone-charm-trend-2026', 'choosing-color-for-a-phone-case'],
     ['Measure from the attachment', 'Ask whether the connector is included in the listed length. Cut a strip of paper to that length and hold it at the actual hole on your case. The amount that extends beyond the phone matters more than the length on a flat table.'],
@@ -205,7 +200,7 @@ const fit: Guide[] = [
   ['how-to-compare-pendant-widths', 'Comparing Pendant Width Before You Buy', 'Use simple paper shapes to check how much of a necklace will show with your usual clothes.', '/size-guide',
     ['necklace-length-paper-test', 'jewelry-for-a-boat-neck', 'small-pendants-for-button-downs'],
     ['Cut the width and height', 'Use the listed pendant dimensions to make two small pieces of plain paper. If the hanger is measured separately, allow enough space for it above the silhouette.'],
-    ['Try the lower edge first', 'Place each cutout at the level the pendant will hang. A broad disc may cross a V-shaped opening while a narrow drop stays framed. A wide pendant can also overlap the top button of a shirt.'],
+    ['Try the lower edge first', 'Place each cutout at the level the pendant will hang. A broad disc may cross a V-shaped opening while a narrow drop stays framed. A wide pendant can also overlap the top button of a shirt. Compare the narrow oval on [Warm Light Pendant](/products/warm-light-pendant) with the layered disc on [Paper Moon Pendant](/products/paper-moon-pendant). At the same hanging height the broader contour can reach the sides of a collar opening.'],
     ['Check from arm’s length', 'The shape that looks dramatic in a close-up may become a small accent with a heavy coat. Keep the reference shape you preferred and save its dimensions for other listings.']],
 ];
 
@@ -255,22 +250,22 @@ const gifting: Guide[] = [
 const motifs: Guide[] = [
   ['how-to-choose-a-lotus-design', 'How to Choose a Lotus Motif You Will Wear Often', 'Compare petal, bud and seed-head shapes and choose a lotus detail that fits how you dress.', '/collections/lotus-in-bloom',
     ['botanical-jewelry-from-shape-to-motif', 'what-jade-tone-means', 'choosing-jewelry-by-a-memory'],
-    ['Look at the part of the flower', 'A single folded petal often makes a compact stud. Seen from the top, petals give a pendant a wider outline. A seed head suggests a pattern of points and remains easy to recognize at a very small scale.'],
+    ['Look at the part of the flower', 'A single folded petal often makes a compact stud. Seen from the top, petals give a pendant a wider outline. A seed head suggests a pattern of points and remains easy to recognize at a very small scale. On [Open Bloom Drops](/products/open-bloom-drops), three empty petal outlines meet at the top. The lower tips spread the motif across a wider area than a single folded bud.'],
     ['Decide how literal you want it', 'An outline and a conventional bloom can each evoke the same plant. If you want a piece that feels like a quiet personal reference, choose the form whose silhouette you notice first.'],
     ['Check the practical details', 'Open outlines can be delicate and may catch on loose fabric. Try a rounded edge near a knit collar or keep an open petal shape at the ear.']],
   ['what-negative-space-does-in-jewelry', 'What Negative Space Does in a Jewelry Design', 'Read the openings inside pendants and earrings as part of the shape you wear.', '/collections/ink-silver',
     ['choosing-openwork-earrings', 'miao-silver-filigree-tradition', 'dream-catcher-meaning-symbolism'],
-    ['Look inside the outline', 'Trace the empty area in a photograph with your eye. A large clear window keeps a drop shape legible when seen at a distance. A tiny space beside a bright edge adds a detail that appears when you move closer.'],
+    ['Look inside the outline', 'Trace the empty area in a photograph with your eye. A large clear window keeps a drop shape legible when seen at a distance. A tiny space beside a bright edge adds a detail that appears when you move closer. The narrow gap on [Half-Light Pendant](/products/half-light-pendant) sits between two pink curves. Cover the gap with a fingertip to see how much of the folded-petal impression it creates.'],
     ['Let clothing complete the shape', 'Hold an openwork piece against two colors. The fabric showing through changes the design’s center. Dark clothing can bring out a silver-colored edge; a patterned scarf can divide an otherwise simple window.'],
     ['Make sure the edges fit your routine', 'A wide opening can sit cleanly against a flat top but take up extra space near a collar. Look at the side view to see how much the outline projects.']],
   ['choosing-a-knot-motif', 'How to Choose a Knot Motif in Jewelry', 'Compare a working knot and a knot-shaped detail, then find a design whose meaning feels personal.', '/collections/steppe-lines',
-    ['endless-knot-meaning', 'how-to-read-a-bracelet-closure', 'tibetan-jewelry-symbols-meaning'],
+    ['endless-knot-meaning', 'red-cord-bracelet-meaning-which-wrist', 'tibetan-jewelry-symbols-meaning'],
     ['Look for the working part first', 'A knot may close the bracelet or adjust the opening. If its shape sits on a solid metal fitting, it is usually a visible motif. Follow the cord from end to end to see which part moves.'],
     ['Use the description carefully', 'Knots can have different uses and meanings in specific contexts. If the design references a named tradition, look for the maker’s explanation of that particular reference. A short folded braid can also stand for an uninterrupted path of your own choosing.'],
     ['Try it next to the sleeve', 'A low crossing wears differently from a large turned knot. Compare it with something of the same height before deciding where it will sit.']],
   ['botanical-jewelry-from-shape-to-motif', 'From Plant Shape to Jewelry Motif', 'See how a designer uses the bend of a stem, a seed shape or the outline of a leaf.', '/collections/lotus-in-bloom',
     ['how-to-choose-a-lotus-design', 'what-negative-space-does-in-jewelry', 'choosing-jewelry-by-a-memory'],
-    ['Find the smallest recognizable feature', 'A pointed leaf, open wedge or falling petal can suggest a plant without repeating the full outline. Look at the curve before you read the name to see which part of the shape does most of the work.'],
+    ['Find the smallest recognizable feature', 'A pointed leaf, open wedge or falling petal can suggest a plant without repeating the full outline. Look at the curve before you read the name to see which part of the shape does most of the work. The [Tea Leaf Pair](/products/tea-leaf-pair) mirrors a pointed curl. Its shaded interior makes the leaf read as folded even before you see the name.'],
     ['Notice which elements repeat', 'Three small seed shapes can read as a rhythm rather than a drawing. A flat piece can make that rhythm visible through spacing; a hanging piece can repeat it as it moves.'],
     ['Choose the form for how you wear it', 'Try a leaf outline against a collar and a short stem shape at the ear. The location that gives the form room is usually the one in which it will feel most natural.']],
   ['choosing-jewelry-by-a-memory', 'Choosing a Jewelry Motif Around a Memory', 'Turn one specific detail of a place, person or ordinary day into a piece you can wear.', '/stories',
@@ -290,23 +285,69 @@ const groups: [BlogArticle['category'], Guide[]][] = [
   ['Fit & Buying', fit], ['Gift Guide', gifting], ['Symbolism', motifs],
 ];
 
-const revisedGuides = new Set([
-  'necklace-length-paper-test', 'reading-earring-drop-length', 'does-my-phone-case-fit-a-charm',
-  'choosing-jewelry-for-a-group-photo',
-]);
+const guideUpdatedAt: Partial<Record<string, string>> = {
+  'necklace-length-paper-test': '2026-11-19',
+  'does-my-phone-case-fit-a-charm': '2026-11-19',
+  'choosing-jewelry-for-a-group-photo': '2026-11-19',
+  'botanical-jewelry-from-shape-to-motif': '2026-12-02',
+  'bracelets-with-a-watch': '2026-12-02',
+  'choosing-a-knot-motif': '2026-12-02',
+  'how-to-choose-a-lotus-design': '2026-12-02',
+  'how-to-choose-turquoise-color-jewelry': '2026-12-02',
+  'how-to-compare-pendant-widths': '2026-12-02',
+  'how-to-read-a-bracelet-closure': '2026-12-02',
+  'how-to-store-textile-jewelry': '2026-12-02',
+  'how-to-style-two-textures-of-jewelry': '2026-12-02',
+  'jewelry-for-a-boat-neck': '2026-12-02',
+  'jewelry-for-linen-shirts': '2026-12-02',
+  'reading-earring-drop-length': '2026-12-02',
+  'silver-color-vs-sterling': '2026-12-02',
+  'translucent-vs-opaque-jewelry': '2026-12-02',
+  'what-jade-tone-means': '2026-12-02',
+  'what-negative-space-does-in-jewelry': '2026-12-02',
+};
 
 const guideProducts: Partial<Record<string, string[]>> = {
   'choosing-jewelry-for-a-group-photo': ['miao-filigree-drop-earrings', 'han-jade-lotus-pendant'],
   'natural-variation-in-bead-jewelry': ['unakite-bracelet-balance', 'strawberry-quartz-bracelet'],
   'earth-tone-jewelry-pairing': ['unakite-bracelet-balance', 'citrine-bracelet-abundance'],
   'how-to-read-a-bracelet-closure': ['hadas-knot-red-cord', 'mongolian-road-knot-cord'],
-  'choosing-openwork-earrings': ['miao-filigree-drop-earrings'],
   'reading-earring-drop-length': ['miao-filigree-drop-earrings', 'amethyst-earrings-silver'],
   'choosing-phone-charm-length': ['tai-silk-cord-phone-charm', 'obsidian-guard-charm'],
   'how-to-style-two-textures-of-jewelry': ['mixed-crystal-bracelet', 'mongolian-road-knot-cord'],
 };
 
-export const JOURNAL_GUIDES: BlogArticle[] = groups.flatMap(([category, guides]) => guides.map(
+const openworkGuide: BlogArticle = {
+  slug: 'choosing-openwork-earrings',
+  title: 'How to Choose Openwork Earrings for Dark or Light Hair',
+  description: 'Compare the same openwork earring outline against two backgrounds, then check the corner curl, ear hook and drop against your hair and collar.',
+  keywords: ['openwork earrings', 'earrings for dark hair', 'earring drop length'],
+  category: 'Styling', author: 'Nara Charm',
+  publishedAt: '2026-11-18', updatedAt: '2026-12-02', readingTime: '2 min read',
+  quickAnswer: 'With openwork earrings, your hair shows through the center. A pale edge stands out clearly against dark hair, while light hair can make the inner contour or its shadow easier to notice. Compare the same outline against both tones, then check where its lowest point lands when you turn your head.',
+  relatedProducts: ['miao-filigree-drop-earrings'],
+  relatedArticles: ['reading-earring-drop-length', 'what-negative-space-does-in-jewelry', 'miao-silver-filigree-tradition'],
+  editorialLink: '/collections/ink-silver',
+  content: [
+    { heading: 'See the design against two backgrounds', body: [
+      'The drawing uses the same earring at the same scale on both sides. Cover one half with your hand and look first at the lower curl, then at the long outer edge. On the dark ground the pale outline is easy to follow. On the light ground, notice where the thinner lines start to merge with the background.',
+      'Try this with an earring you own. Stand beside a window and hold a dark shirt behind one ear. Swap it for a pale one without moving the earring or turning your head. Look again from a few steps back. The part that disappears first tells you more about everyday visibility than a magnified product shot.',
+    ] },
+    { heading: 'Follow the curl on Ink Window Drops', body: [
+      'On [Ink Window Drops](/products/ink-window-drops), four long edges leave a window above a small curl at the bottom corner. Hair shows through the large opening. The curl makes a tighter second shape that can catch the light even as you turn. See the [studio’s openwork story](/stories/silver-as-inheritance) for the idea behind that placement.',
+    ], image: {
+      src: '/products/studio/ink-window-drops.webp', width: 1000, height: 1000,
+      alt: 'Pair of long rectangular openwork earring designs with a curl at the bottom of each open frame',
+      caption: 'Ink Window Drops, studio design illustration. Compare the curl with the larger open rectangle above it.',
+    } },
+    { heading: 'Check where the lines end', body: [
+      'Measure a favorite worn pair from the piercing to the bottom edge. Ask the maker whether a quoted drop includes the hook. If a listing measures the frame alone, the hook can carry that frame lower than you expect.',
+      'Wear your usual glasses or highest collar and turn once to each side. Notice which part would pass nearest the fabric, the outer frame or the open hook. The [earring drop measurement guide](/blog/reading-earring-drop-length) shows how to compare a new silhouette with one you already wear.',
+    ] },
+  ],
+};
+
+const shortGuides: BlogArticle[] = groups.flatMap(([category, guides]) => guides.map(
   ([slug, title, description, link, relatedArticles, ...sections]) => {
     const wordCount = sections.map(([, body]) => body).join(' ').split(/\s+/).length;
     return {
@@ -317,7 +358,7 @@ export const JOURNAL_GUIDES: BlogArticle[] = groups.flatMap(([category, guides])
       category,
       author: 'Nara Charm',
       publishedAt: '2026-11-18',
-      updatedAt: revisedGuides.has(slug) ? '2026-11-19' : '2026-11-18',
+      updatedAt: guideUpdatedAt[slug] ?? '2026-11-18',
       readingTime: `${Math.max(1, Math.ceil(wordCount / 220))} min read`,
       relatedProducts: guideProducts[slug] ?? [],
       relatedArticles,
@@ -326,3 +367,5 @@ export const JOURNAL_GUIDES: BlogArticle[] = groups.flatMap(([category, guides])
     };
   },
 ));
+
+export const JOURNAL_GUIDES: BlogArticle[] = [openworkGuide, ...shortGuides];

@@ -12,13 +12,15 @@ import styles from './product-gallery.module.css';
 type GalleryVariant = Pick<StorefrontVariant, 'sku' | 'name' | 'photoUrls'>;
 
 const illustrationDetails: Partial<Record<string, string>> = {
+  '/products/redesigned/warm-light-pendant-bezel-profile.webp': 'Angled design view of the continuous silver-tone bezel around the honey-colored oval',
+  '/products/redesigned/warm-light-pendant-linen-neckline.webp': 'Oval pendant worn below a charcoal neckline with an open linen collar',
   '/products/redesigned/editorial-views/mongolian-road-knot-cord-detail.webp': 'Black cord braid and sliding knot',
   '/products/redesigned/editorial-views/mongolian-road-knot-cord-styling.webp': 'Braided cord bracelet worn at the wrist',
   '/products/redesigned/editorial-views/hadas-knot-red-cord-detail.webp': 'Red cord and silver eternity-knot detail',
   '/products/redesigned/editorial-views/hadas-knot-red-cord-styling.webp': 'Red cord bracelet worn at the wrist',
   '/products/redesigned/editorial-views/amethyst-calm-bracelet-detail.webp': 'Deep purple stones and carved silver accent',
   '/products/redesigned/editorial-views/amethyst-calm-bracelet-styling.webp': 'Deep purple amethyst bracelet worn at the wrist',
-  '/products/redesigned/editorial-views/amethyst-peace-bracelet-detail.webp': 'Pale violet amethyst facets and slim silver spacers',
+  '/products/redesigned/editorial-views/amethyst-peace-bracelet-detail.webp': 'Pale violet beads and narrow silver-colored spacers',
   '/products/redesigned/editorial-views/amethyst-peace-bracelet-styling.webp': 'Pale violet amethyst bracelet worn at the wrist',
   '/products/redesigned/editorial-views/strawberry-quartz-bracelet-detail.webp': 'Pink-red quartz and its natural-looking flecks',
   '/products/redesigned/editorial-views/strawberry-quartz-bracelet-styling.webp': 'Strawberry quartz bracelet worn at the wrist',
@@ -30,11 +32,11 @@ const illustrationDetails: Partial<Record<string, string>> = {
   '/products/redesigned/editorial-views/mixed-crystal-bracelet-styling.webp': 'Mixed crystal bracelet worn at the wrist',
   '/products/redesigned/editorial-views/cinnabar-cord-charm-detail.webp': 'Red beads, wrapped cord and silver accent',
   '/products/redesigned/editorial-views/cinnabar-cord-charm-styling.webp': 'Red beaded charm attached to a phone case',
-  '/products/redesigned/editorial-views/turquoise-sky-bracelet-detail.webp': 'Turquoise matrix and patterned silver accent',
+  '/products/redesigned/editorial-views/turquoise-sky-bracelet-detail.webp': 'Blue-green bead pattern and engraved silver-colored spacer',
   '/products/redesigned/editorial-views/turquoise-sky-bracelet-styling.webp': 'Turquoise bracelet worn at the wrist',
   '/products/redesigned/editorial-views/citrine-bracelet-abundance-detail.webp': 'Golden citrine color and patterned silver spacer',
   '/products/redesigned/editorial-views/citrine-bracelet-abundance-styling.webp': 'Golden citrine bracelet worn at the wrist',
-  '/products/redesigned/editorial-views/howlite-turquoise-bracelet-detail.webp': 'Dark veining in turquoise-dyed howlite',
+  '/products/redesigned/editorial-views/howlite-turquoise-bracelet-detail.webp': 'Dark lines across blue beads beside a silver-colored accent',
   '/products/redesigned/editorial-views/howlite-turquoise-bracelet-styling.webp': 'Turquoise-dyed howlite bracelet worn at the wrist',
   '/products/redesigned/editorial-views/hematite-bracelet-mens-detail.webp': 'Matte charcoal beads and cord closure',
   '/products/redesigned/editorial-views/hematite-bracelet-mens-styling.webp': 'Matte hematite bracelet worn at the wrist',
@@ -46,7 +48,7 @@ const illustrationDetails: Partial<Record<string, string>> = {
   '/products/redesigned/editorial-views/miao-filigree-drop-earrings-styling.webp': 'Silver flower earring worn with an olive collar',
   '/products/redesigned/editorial-views/caravan-fusion-necklace-detail.webp': 'Turquoise setting and hammered silver texture',
   '/products/redesigned/editorial-views/caravan-fusion-necklace-styling.webp': 'Turquoise pendant worn with a linen collar',
-  '/products/redesigned/editorial-views/tibetan-amulet-925-bracelet-detail.webp': 'Hammered silver, turquoise and braided cord detail',
+  '/products/redesigned/editorial-views/tibetan-amulet-925-bracelet-detail.webp': 'Textured amulet rim, blue center and dark cord',
   '/products/redesigned/editorial-views/tibetan-amulet-925-bracelet-styling.webp': 'Turquoise amulet bracelet worn at the wrist',
   '/products/redesigned/editorial-views/tai-silk-cord-phone-charm-detail.webp': 'Burgundy silk braid and silver lotus bead',
   '/products/redesigned/editorial-views/tai-silk-cord-phone-charm-styling.webp': 'Burgundy silk charm looped through a phone case',
@@ -61,8 +63,9 @@ const illustrationDetails: Partial<Record<string, string>> = {
   '/products/redesigned/caravan-fusion-necklace-metalwork-detail.webp': 'Close-up of the hammered silver and turquoise setting',
 };
 
-export function VariantProductGallery({ name, media, variant, variants, fallback }: {
+export function VariantProductGallery({ name, slug, media, variant, variants, fallback }: {
   name: string;
+  slug: string;
   media: Parameters<typeof variantProductMedia>[0];
   variant: GalleryVariant;
   variants: GalleryVariant[];
@@ -70,7 +73,7 @@ export function VariantProductGallery({ name, media, variant, variants, fallback
 }) {
   const selected = useProductVariant(variant, variants);
   const { images, imageKind } = variantProductMedia(media, selected);
-  const photoInquiry = imageKind !== 'photo' ? inquiryPath(name, selected.sku, selected.name, { type: 'photo' }) : undefined;
+  const photoInquiry = imageKind !== 'photo' ? inquiryPath(name, selected.sku, selected.name, { type: 'photo', slug }) : undefined;
   if (!images.length) return <>{fallback}{photoInquiry && <ProductPhotoInquiryLink href={photoInquiry} />}</>;
   return <ProductGallery
     key={selected.sku} name={selected.photoUrls?.length ? variantTitle(name, selected) : name}

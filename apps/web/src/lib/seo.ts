@@ -1,6 +1,7 @@
 import { siteConfig } from './site-config';
 import type { StorefrontProduct } from './storefront';
 import { productIndexPhotos, searchableVariantPhotos } from './product-media';
+import { materialDetail } from './product-copy';
 import { productOfferPath, variantOption, variantTitle } from './storefront-offer';
 
 export function absoluteUrl(path: string) {
@@ -28,7 +29,7 @@ const knowledgeEntities: readonly { pattern: RegExp; entity: EntityReference }[]
   { pattern: /\btibetan[\s-]+silver\b/i, entity: { '@type': 'Thing', name: 'Tibetan silver', sameAs: 'https://en.wikipedia.org/wiki/Tibetan_silver' } },
   { pattern: /\b(?:925|sterling)[\s-]+silver\b/i, entity: { '@type': 'Thing', name: 'Sterling silver', sameAs: 'https://en.wikipedia.org/wiki/Sterling_silver' } },
   { pattern: /\bfiligree\b/i, entity: { '@type': 'Thing', name: 'Filigree', sameAs: 'https://en.wikipedia.org/wiki/Filigree' } },
-  { pattern: /\bturquoise\b/i, entity: { '@type': 'Thing', name: 'Turquoise', sameAs: 'https://en.wikipedia.org/wiki/Turquoise' } },
+  { pattern: /\bturquoise\b(?![\s-]+(?:dyed|colou?r(?:ed)?|toned?|blue)\b)/i, entity: { '@type': 'Thing', name: 'Turquoise', sameAs: 'https://en.wikipedia.org/wiki/Turquoise' } },
   { pattern: /\bhowlite\b/i, entity: { '@type': 'Thing', name: 'Howlite', sameAs: 'https://en.wikipedia.org/wiki/Howlite' } },
   { pattern: /\bamethyst\b/i, entity: { '@type': 'Thing', name: 'Amethyst', sameAs: 'https://en.wikipedia.org/wiki/Amethyst' } },
   { pattern: /\brose[\s-]+quartz\b/i, entity: { '@type': 'Thing', name: 'Rose quartz', sameAs: 'https://en.wikipedia.org/wiki/Quartz#Rose_quartz' } },
@@ -36,9 +37,9 @@ const knowledgeEntities: readonly { pattern: RegExp; entity: EntityReference }[]
   { pattern: /\bobsidian\b/i, entity: { '@type': 'Thing', name: 'Obsidian', sameAs: 'https://en.wikipedia.org/wiki/Obsidian' } },
   { pattern: /\bhematite\b/i, entity: { '@type': 'Thing', name: 'Hematite', sameAs: 'https://en.wikipedia.org/wiki/Hematite' } },
   { pattern: /\bunakite\b/i, entity: { '@type': 'Thing', name: 'Unakite', sameAs: 'https://en.wikipedia.org/wiki/Unakite' } },
-  { pattern: /\bjade\b/i, entity: { '@type': 'Thing', name: 'Jade', sameAs: 'https://en.wikipedia.org/wiki/Jade' } },
-  { pattern: /\bsilk\b/i, entity: { '@type': 'Thing', name: 'Thai silk', sameAs: 'https://en.wikipedia.org/wiki/Thai_silk' } },
-  { pattern: /\bcinnabar\b/i, entity: { '@type': 'Thing', name: 'Cinnabar', sameAs: 'https://en.wikipedia.org/wiki/Cinnabar' } },
+  { pattern: /\bjade\b(?![\s-]+(?:toned?|colou?r(?:ed)?|green)\b)/i, entity: { '@type': 'Thing', name: 'Jade', sameAs: 'https://en.wikipedia.org/wiki/Jade' } },
+  { pattern: /\bthai[\s-]+silk\b/i, entity: { '@type': 'Thing', name: 'Thai silk', sameAs: 'https://en.wikipedia.org/wiki/Thai_silk' } },
+  { pattern: /\bcinnabar\b(?![\s-]+(?:red|colou?r(?:ed)?|toned?)\b)/i, entity: { '@type': 'Thing', name: 'Cinnabar', sameAs: 'https://en.wikipedia.org/wiki/Cinnabar' } },
 ];
 
 export function extractKnowledgeEntities(text: string): EntityReference[] {
@@ -67,13 +68,11 @@ function offer(path: string, cents: number, stock: number) {
 export function productSchema(product: StorefrontProduct) {
   const images = productIndexPhotos(product).map(absoluteUrl);
   const basePath = productOfferPath(product.slug);
-  const entities = extractKnowledgeEntities([product.name, product.description, ...(product.materials ?? [])].filter(Boolean).join(' '));
   const common = {
     description: product.description || product.subtitle || undefined,
     brand: { '@type': 'Brand', name: siteConfig.brand },
     category: product.category,
-    material: product.materials?.join(', '),
-    ...(entities.length ? { isSimilarTo: entities } : {}),
+    material: product.materials?.map(materialDetail).join(', '),
   };
   if (product.variants && product.variants.length > 1) {
     const option = variantOption(product.variants);
@@ -115,9 +114,15 @@ export function productSchema(product: StorefrontProduct) {
 
 export function catalogProductSchema(product: StorefrontProduct) {
   const schema = productSchema(product);
+  const specification = product.materials?.length ? {
+    additionalProperty: {
+      '@type': 'PropertyValue', name: 'Design materials & details', value: product.materials.map(materialDetail).join(', '),
+    },
+  } : {};
   if (schema['@type'] === 'ProductGroup') {
-    return { ...schema, hasVariant: schema.hasVariant.map(({ offers, ...variant }) => variant) };
+    const { material, hasVariant, ...group } = schema;
+    return { ...group, ...specification, hasVariant: hasVariant.map(({ offers, material, ...variant }) => variant) };
   }
-  const { offers, ...details } = schema;
-  return details;
+  const { offers, material, ...details } = schema;
+  return { ...details, ...specification };
 }

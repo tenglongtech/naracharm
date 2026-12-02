@@ -1,4 +1,8 @@
-type ListingCopy = [title: string, description: string, designNote: string];
+type ListingCopy = [title: string, description: string, designNote: string, revisedAt?: string];
+
+export function materialDetail(value: string) {
+  return value.replace(/(\d)(mm|cm)\b/g, '$1 $2');
+}
 
 const copy: Record<string, ListingCopy> = {
   'tibetan-amulet-925-bracelet': ['Tibetan-Inspired Silver Amulet Bracelet',
@@ -11,8 +15,8 @@ const copy: Record<string, ListingCopy> = {
     'Open flower-shaped earrings with coiled silver lines and sterling silver ear hooks.',
     'Look at the gaps inside the flower. The open shape gives a different silhouette against a dark collar than it does against pale fabric.'],
   'han-jade-lotus-pendant': ['Han Jade-Tone Lotus Pendant Necklace',
-    'A carved celadon jade-tone lotus pendant on waxed cotton cord with a sterling silver clasp.',
-    'The small pale lotus leaves space around the neckline. Try it over a flat dark top where the edges of the carved petals show clearly.'],
+    'A carved celadon lotus on waxed cotton cord. The cord adjusts at the back, leaving the small silver-colored ends visible.',
+    'Over a dark top, the pale edges of the carved petals stand out. Jade-tone describes the color in this design. If the stone species matters to you, ask the studio for its identification.', '2026-12-02'],
   'tai-silk-cord-phone-charm': ['Thai Silk Cord Phone Charm with Lotus Detail',
     'A silk cord phone charm with a small silver lotus detail and a slim attachment loop.',
     'The direction of the cord catches the light as the loop turns. A plain phone case leaves enough space for the lotus detail to stand out.'],
@@ -24,13 +28,13 @@ const copy: Record<string, ListingCopy> = {
     'The bead surface reflects light more strongly than the cord. That difference keeps the all-black design visible without adding a second color.'],
   'caravan-fusion-necklace': ['Caravan Fusion Necklace with Turquoise',
     'A silver and turquoise pendant with fine wire detail on a woven cord.',
-    'The pendant brings a solid field of color together with an open wire detail. A simple collar leaves room to see how the two parts meet.'],
-  'amethyst-calm-bracelet': ['Amethyst Calm Bracelet with 8 mm Beads',
+    'A simple collar leaves room to see the open wire around the center. The catalog specifies sterling silver for the clasp. For the composition of the pendant itself, ask the studio for the alloy of the medallion and wire.', '2026-12-02'],
+  'amethyst-calm-bracelet': ['Amethyst Calm Round Bead Bracelet',
     'Round purple amethyst beads with small silver accents on an elastic bracelet.',
-    'The small interruptions of silver let the violet beads carry most of the color. The round silhouette looks clear next to a narrow plain cord.'],
-  'amethyst-peace-bracelet': ['Amethyst Peace Minimalist 6 mm Bracelet',
-    'A slender elastic strand of translucent lavender-amethyst 6 mm rounds with smooth sterling silver spacer beads.',
-    'Lighter and slimmer than an 8 mm bead strand, the smooth silver spacers catch small highlights between translucent lavender rounds—easy to wear solo or stacked beside a watch.'],
+    'The small interruptions of silver let the violet beads carry most of the color. The round silhouette looks clear next to a narrow plain cord.', '2026-12-02'],
+  'amethyst-peace-bracelet': ['Amethyst Peace Lavender Bead Bracelet',
+    'Lavender rounds alternate with small silver-colored accents on an elastic strand.',
+    'A pale cuff brings out the lavender color. Against a dark sleeve, the spaces between the rounds and the gleam of the accents are easier to see.', '2026-12-02'],
   'strawberry-quartz-bracelet': ['Strawberry Quartz Bead Bracelet',
     'An elastic bracelet with warm pink-red strawberry quartz beads and silver accents.',
     'The color is strongest against an even background. Try it with cream or a muted leaf green if you want the pink-red beads to be the main detail.'],
@@ -51,7 +55,7 @@ const copy: Record<string, ListingCopy> = {
     'The cinnabar-red name refers to color. Set the dark red loop against a plain case to bring out the silhouette and the one bright accent.'],
   'turquoise-sky-bracelet': ['Turquoise Sky Bead Bracelet',
     'Blue-green turquoise rounds on an elastic bracelet with silver accents.',
-    'Small differences in blue and green stand out when you use a solid fabric as the background. Try it beside dark denim or plain cream.'],
+    'Try the blue-green strand beside dark denim or plain cream. For a particular strand, ask the studio for its stone identification and for any dyeing or stabilization recorded for that batch.', '2026-12-02'],
   'amethyst-earrings-silver': ['Amethyst Drop Earrings with Silver Earwires',
     'Deep purple amethyst drops on sterling silver earwires with a small silver detail.',
     'A single narrow drop gives the color a clear shape around the face. Pull back a section of hair on one side to see the outline more clearly.'],
@@ -137,12 +141,13 @@ export function getProductCopy({ slug, updatedAt, careNotes }: { slug: string; u
   if (updatedAt && Date.parse(updatedAt) >= Date.parse(`${editorialUpdate}T00:00:00+08:00`)) return undefined;
   const record = copy[slug];
   if (!record) return undefined;
-  const [seoTitle, description, craftStory] = record;
+  const [seoTitle, description, craftStory, revisedAt] = record;
   const care = careCopy[slug];
   const revisedCare = care && (!careNotes?.trim() || careNotes === care.previous) ? care.text : undefined;
   return {
     seoTitle, seoDescription: description, description, craftStory,
-    ...(revisedCare ? { careNotes: revisedCare, updatedAt: '2026-11-19' } : { updatedAt: editorialUpdate }),
+    ...(revisedCare ? { careNotes: revisedCare } : {}),
+    updatedAt: revisedAt ?? (revisedCare ? '2026-11-19' : editorialUpdate),
     descriptionSource: 'trained_algorithmic_media' as const,
   };
 }

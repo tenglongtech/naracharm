@@ -6,13 +6,15 @@ import { SiteHeader, SiteFooter } from '@/components/site-chrome';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { JournalList } from '@/components/journal-list';
 import { ProductTile } from '@/components/product-tile';
-import { articleImagePaths, editorialArt } from '@/lib/editorial-art';
+import { articleImagePaths, editorialArt, type EditorialArt } from '@/lib/editorial-art';
 import { absoluteUrl, extractKnowledgeEntities, serializeJsonLd, storeOrganization } from '@/lib/seo';
-import { BLOG_ARTICLES, getArticleBySlug, getRelatedArticles, isPublishedGuide, formatBlogDate, type ArticleImage } from '@/lib/blog-data';
+import { BLOG_ARTICLES, getArticleBySlug, getRelatedArticles, isPublishedGuide, formatBlogDate } from '@/lib/blog-data';
 import { CATEGORIES } from '@/lib/categories';
 import { CATEGORY_EDITORIAL } from '@/lib/category-editorial';
 import { getJournalTopic } from '@/lib/journal-topics';
-import { getActiveProducts, getAllCollections, getCollectionBySlug } from '@/lib/storefront';
+import { getActiveProducts, getAllCollections, getCollectionBySlug, getProductBySlug } from '@/lib/storefront';
+import { getStoryBySlug } from '@/lib/stories-data';
+import { designArticles } from '@/lib/studio-editorial';
 import { productCard } from '@/lib/catalog';
 import { pageMetadata } from '@/lib/page-metadata';
 
@@ -63,6 +65,14 @@ async function editorialLink(path: string | undefined) {
     const article = getArticleBySlug(path.slice('/blog/'.length));
     return article && isPublishedGuide(article) ? { path, title: article.title } : undefined;
   }
+  if (path.startsWith('/products/')) {
+    const piece = await getProductBySlug(path.slice('/products/'.length));
+    return piece && (piece.availability !== 'preview' || designArticles[piece.slug]) ? { path, title: piece.name } : undefined;
+  }
+  if (path.startsWith('/stories/')) {
+    const story = getStoryBySlug(path.slice('/stories/'.length));
+    return story ? { path, title: story.title } : undefined;
+  }
   if (!path.startsWith('/collections/')) return undefined;
   const collection = await getCollectionBySlug(path.slice('/collections/'.length));
   return collection ? { path, title: `Explore ${collection.name}` } : undefined;
@@ -82,14 +92,13 @@ function RichParagraph({ text, catalogLinks }: { text: string; catalogLinks: Rea
   })}</p>;
 }
 
-function ArticleImageCaption({ art }: { art: ArticleImage }) {
-  if (!art.credit && !art.caption) return null;
+function ArticleImageCaption({ art }: { art: EditorialArt }) {
+  if (!art.credit && !art.caption && !art.study) return null;
   return (
     <figcaption className="mt-2 text-xs leading-5 text-muted">
-      {art.credit ? <>
-        {art.caption}{' '}
-        <a href={art.credit.url} className="underline underline-offset-4">{art.credit.label}</a>
-      </> : art.caption}
+      {art.caption}
+      {art.credit && <> <a href={art.credit.url} className="underline underline-offset-4">{art.credit.label}</a></>}
+      {art.study && <> <Link href={art.study.href} className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline underline-offset-4">{art.study.label} ↗</Link></>}
     </figcaption>
   );
 }
@@ -124,7 +133,7 @@ export default async function BlogArticlePage({ params }: Params) {
   ]);
   const productsBySlug = new Map(products.map((product) => [product.slug, product]));
   const catalogLinks = new Set([
-    ...products.map(({ slug }) => `/products/${slug}`),
+    ...products.filter((piece) => piece.availability !== 'preview' || designArticles[piece.slug]).map(({ slug }) => `/products/${slug}`),
     ...collections.map(({ slug }) => `/collections/${slug}`),
     ...CATEGORIES.map(({ slug }) => `/collections/${slug}`),
   ]);
@@ -172,7 +181,8 @@ export default async function BlogArticlePage({ params }: Params) {
     headingCounts.set(base, count);
     return { ...section, id: count === 1 ? base : `${base}--${count}` };
   });
-  const showContents = sections.length >= 5 || sections.some(({ table }) => table);
+  const comparison = sections.find(({ table }) => table);
+  const showContents = sections.length >= 5 || Boolean(comparison);
   const contents = [
     ...sections.map(({ id, heading }) => ({ id, heading })),
     ...(article.faq?.length ? [{ id: 'article-faq', heading: 'Frequently asked questions' }] : []),
@@ -187,10 +197,13 @@ export default async function BlogArticlePage({ params }: Params) {
       <main id="main">
         <div className="mx-auto max-w-4xl px-5 md:px-8"><Breadcrumb items={[...breadcrumb, { label: article.title }]} hideCurrentOnMobile /></div>
         <article>
-          <header className="mx-auto max-w-3xl px-5 py-9 md:py-14">
+          <header className="mx-auto max-w-3xl px-5 py-7 md:py-11">
             <Link href={topicPath} className="text-sm text-brand underline underline-offset-4">{topicTitle}</Link>
             <h1 className="mt-4 font-display text-4xl leading-tight tracking-tight md:text-6xl">{article.title}</h1>
-            <p className="mt-5 text-lg leading-7 text-muted">{article.description}</p>
+            <p className="mt-4 text-lg leading-7 text-ink/90 md:text-xl md:leading-8">{article.quickAnswer || article.description}</p>
+            {comparison && <a href={`#${comparison.id}`} className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-brand underline underline-offset-4">
+              Jump to the comparison <span aria-hidden="true">↓</span>
+            </a>}
             <p className="mt-4 text-sm leading-6 text-muted">
               By <Link href="/about" className="underline underline-offset-4">{article.author}</Link> · <time dateTime={article.publishedAt}>{formatBlogDate(article.publishedAt)}</time>
               {article.updatedAt !== article.publishedAt && <> · Updated <time dateTime={article.updatedAt}>{formatBlogDate(article.updatedAt)}</time></>}
@@ -206,17 +219,6 @@ export default async function BlogArticlePage({ params }: Params) {
             </figure>
           )}
           <div className="mx-auto max-w-3xl space-y-8 px-5 pb-10">
-            {(article.quickAnswer || article.keyTakeaways?.length) && (
-              <aside aria-labelledby="guide-summary-title" className="border-l-2 border-brand bg-surface px-5 py-5 md:px-6">
-                <p id="guide-summary-title" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">Quick summary</p>
-                {article.quickAnswer && <p className="mt-2.5 text-sm leading-6 text-ink md:text-base md:leading-7">{article.quickAnswer}</p>}
-                {article.keyTakeaways?.length ? (
-                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted">
-                    {article.keyTakeaways.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
-                ) : null}
-              </aside>
-            )}
             {showContents && (
               <nav aria-labelledby="guide-contents-title" className="rounded-sm border border-border bg-surface px-5 py-4 md:px-6">
                 <h2 id="guide-contents-title" className="font-display text-xl">On this page</h2>
@@ -229,6 +231,13 @@ export default async function BlogArticlePage({ params }: Params) {
                 </ul>
               </nav>
             )}
+            {article.keyTakeaways?.length ? (
+              <aside aria-label="Key points" className="border-l-2 border-brand px-5 md:px-6">
+                <ul className="list-disc space-y-1.5 pl-4 leading-7 text-ink/90">
+                  {article.keyTakeaways.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              </aside>
+            ) : null}
             {sections.map((section) => (
               <section key={section.id}>
                 <h2 id={section.id} tabIndex={-1} className="font-display text-2xl md:text-3xl">{section.heading}</h2>
