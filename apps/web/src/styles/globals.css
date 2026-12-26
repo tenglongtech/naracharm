@@ -1,20 +1,15 @@
 @import 'tailwindcss';
 
-/**
- * 手工民族融合首饰 —— 设计 token
- * 详见 docs/design/DESIGN_SYSTEM.md
- * Tailwind v4 用 @theme 定义设计 token
- */
-@theme {
-  /* 色彩 —— 温暖复古调 (以首页设计稿为准) */
-  --color-brand: #9a503b; /* Terracotta 砖红 - 主品牌色 */
-  --color-accent: #9a503b; /* 同 brand,主强调色 */
-  --color-gold: #c2a46c; /* Gold 金 - 点缀 */
-  --color-ink: #3a2e2b; /* Espresso 深棕 - 主文字/深色区块底 */
-  --color-muted: #6b4f47; /* Cocoa 中棕 - 次要文字 */
-  --color-bg: #faf7f1; /* Cream 奶白 - 主背景 */
-  --color-surface: #f3ede2; /* Sand 沙色 - 卡片底 */
-  --color-border: #e8dfd0; /* 浅边线 */
+@theme static {
+  --color-brand: #803e32;
+  --color-accent: var(--color-brand);
+  --color-gold: #d9b98b;
+  --color-ink: #302822;
+  --color-muted: #695b4f;
+  --color-bg: #fbf8f2;
+  --color-surface: #f2ebdf;
+  --color-border: #dfd5c6;
+  --color-pine: #303f36;
 
   /* 字体 */
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -28,6 +23,9 @@
 
 :root {
   color-scheme: light;
+  --site-gutter: clamp(1.125rem, 5vw, 5rem);
+  --site-width: 1280px;
+  --brand-hover: #612f27;
 }
 
 body {
@@ -36,6 +34,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
 
 /* 标题用衬线展示字 */
@@ -71,4 +70,19 @@ h3,
   .shop-button { @apply inline-flex min-h-12 w-fit items-center justify-center gap-8 rounded-sm bg-brand px-6 py-4 text-sm font-medium text-bg transition-colors hover:bg-ink; }
 }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 4px; }
-html { scroll-padding-top: 100px; }
+html { scroll-padding-top: 88px; }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 74px; }
+
+  /* Keep the keyboard from zooming the storefront on mobile Safari. */
+  main#main :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+    font-size: max(1rem, 16px);
+  }
+}
+
+@media (hover: hover) {
+  a, button:not(:disabled), summary, select {
+    cursor: pointer;
+  }
+}

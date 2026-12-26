@@ -13,7 +13,8 @@ import { siteConfig } from '@/lib/site-config';
 import { STUDIO_SERIES } from '@/lib/studio-designs';
 import { serializeJsonLd } from '@/lib/seo';
 import { freeShippingFromLabel, RETURN_WINDOW_DAYS, shippingDestinationsLabel } from '@/lib/store-policies';
-import collectionStyles from './collection-tones.module.css';
+import { StoreIcon } from '@/components/store-icon';
+import { CampaignGallery } from '@/components/campaign-gallery';
 import styles from './home.module.css';
 
 const campaignImage = '/editorial/nara-worn-close.webp';
@@ -26,11 +27,27 @@ export const metadata = pageMetadata({
   image: { url: campaignImage, width: 1536, height: 1024, alt: campaignAlt },
 });
 
-const homeGuides = [
-  { slug: 'choosing-openwork-earrings', question: 'How do openwork earrings look against dark hair?', image: '/products/studio/ink-window-drops.webp' },
-  { slug: 'natural-turquoise-vs-dyed-howlite-guide', question: 'Can you identify turquoise from a photo?', image: '/editorial/turquoise-geodil-2384.webp' },
-  { slug: 'bead-size-guide-6mm-vs-8mm-vs-10mm-bracelets', question: 'How do 6, 8 and 10 mm beads fit the same wrist?', image: '/editorial/fit-wrist-paper-strip.webp' },
+const looks = [
+  { image: campaignImage, alt: campaignAlt },
+  { image: '/editorial/nara-jade-study.webp', alt: 'A pale green lotus pendant beside round beads on green slate and ivory paper' },
+  { image: '/editorial/nara-stone-and-silver.webp', alt: 'A short strand of warm red beads with a silver-colored pendant worn at the collarbone' },
 ];
+
+const homeGuides = [
+  {
+    slug: 'choosing-openwork-earrings', question: 'How do openwork earrings look against dark hair?',
+    image: '/products/redesigned/editorial-views/miao-filigree-drop-earrings-styling.webp',
+  },
+  {
+    slug: 'natural-turquoise-vs-dyed-howlite-guide', question: 'Can you identify turquoise from a photo?',
+    image: '/products/redesigned/editorial-views/turquoise-sky-bracelet-detail.webp',
+  },
+  {
+    slug: 'bead-size-guide-6mm-vs-8mm-vs-10mm-bracelets', question: 'How do 6, 8 and 10 mm beads fit the same wrist?',
+    image: '/products/redesigned/editorial-views/citrine-bracelet-abundance-styling.webp',
+  },
+];
+
 const featuredPieces = [
   'caravan-fusion-necklace',
   'tibetan-amulet-925-bracelet',
@@ -41,16 +58,12 @@ const featuredPieces = [
   'lotus-jade-bracelet',
   'obsidian-guardian-charm',
 ];
-const studioNotes: Record<string, string> = {
-  'ink-silver': 'Open wire silhouettes',
-  'steppe-lines': 'Folded, braided and knotted cord',
-  'jade-and-paper': 'Celadon and softly cut curves',
+const studioNotes: Record<string, { note: string; image: string }> = {
+  'ink-silver': { note: 'Open wire silhouettes', image: 'ink-window-drops' },
+  'steppe-lines': { note: 'Folded, braided and knotted cord', image: 'long-horizon-braid' },
+  'jade-and-paper': { note: 'Celadon and softly cut curves', image: 'paper-moon-pendant' },
 };
 const studioEdits = STUDIO_SERIES.filter(({ slug }) => slug in studioNotes);
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>;
-}
 
 export default async function HomePage() {
   const [catalog, collections] = await Promise.all([getActiveProducts(), getAllCollections()]);
@@ -85,30 +98,38 @@ export default async function HomePage() {
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>Heritage-inspired jewelry</p>
             <h1 id="home-title" className={styles.heroTitle}>Rooted in craft. <em>Worn close.</em></h1>
-            <p className={styles.heroDescription}>Carved stone, worked silver and woven cord. Explore the shapes, materials and craft traditions behind our jewelry designs.</p>
+            <p className={styles.heroDescription}>Explore silverwork, carved stone and woven cord through our collections and illustrated jewelry guides.</p>
             <div className={styles.heroLinks}>
-              <Link prefetch={false} href="/blog" className={styles.primaryLink}>Explore the guides <Arrow /></Link>
-              <Link prefetch={false} href="/collections" className={styles.textLink}>Browse collections <Arrow diagonal /></Link>
+              <Link prefetch={false} href="/blog" className={styles.primaryLink}><StoreIcon name="book" size={18} /> Explore the guides</Link>
+              <Link prefetch={false} href="/collections" className={styles.textLink}>View collections <StoreIcon name="arrow-right" size={17} /></Link>
             </div>
           </div>
-          <figure className={styles.campaign}>
-            <Image src={campaignImage} alt={campaignAlt} fill preload sizes="(max-width: 899px) 100vw, 58vw" className={styles.campaignImage} />
-          </figure>
+          <CampaignGallery>
+            {looks.map(({ image, alt }, index) => (
+              <Image key={image} src={image} alt={alt} fill preload={index === 0} loading={index === 0 ? undefined : 'eager'}
+                sizes="(max-width: 799px) 100vw, 60vw" className={styles.campaignImage} />
+            ))}
+          </CampaignGallery>
         </section>
 
         {guides.length > 0 && (
           <section className={`${styles.shell} ${styles.journalSection}`} aria-labelledby="home-journal">
             <div className={styles.sectionHeading}>
               <h2 id="home-journal">The Nara Journal</h2>
-              <Link prefetch={false} href="/blog" className={styles.textLink}>All guides <Arrow diagonal /></Link>
+              <Link prefetch={false} href="/blog" className={styles.textLink}>All guides <StoreIcon name="arrow-right" size={17} /></Link>
             </div>
             <ul className={styles.guideList}>
               {guides.map(({ article, question, image }) => (
                 <li key={article.slug}>
                   <Link prefetch={false} href={`/blog/${article.slug}`} className={styles.guideLink}>
-                    <div className={styles.guideThumb}><Image src={image} alt="" fill sizes="(max-width: 767px) 74px, 80px" /></div>
-                    <div><p className={styles.kicker}>{article.category}</p><h3>{question}</h3></div>
-                    <Arrow diagonal />
+                    <div className={styles.guideThumb}><Image src={image} alt="" fill sizes="(max-width: 699px) 32vw, (max-width: 1440px) 30vw, 412px" /></div>
+                    <div className={styles.guideCopy}>
+                      <div className={styles.guideMeta}>
+                        <span>{article.category}</span>
+                        <span><StoreIcon name="clock" size={14} />{article.readingTime}</span>
+                      </div>
+                      <h3>{question}</h3>
+                    </div>
                   </Link>
                 </li>
               ))}
@@ -141,10 +162,10 @@ export default async function HomePage() {
           <div className={`${styles.shell} ${styles.section}`}>
             <div className={styles.sectionHeading}>
               <h2 id="home-shop">Featured jewelry</h2>
-              <Link prefetch={false} href="/shop" className={styles.textLink}>Shop all jewelry <Arrow diagonal /></Link>
+              <Link prefetch={false} href="/shop" className={styles.textLink}>Shop all <StoreIcon name="arrow-right" size={17} /></Link>
             </div>
             <nav aria-label="Shop by category" className={styles.categoryNav}>
-              {CATEGORIES.map(({ slug, name }) => <Link prefetch={false} key={slug} href={`/collections/${slug}`}>{name}</Link>)}
+              {CATEGORIES.map(({ slug, name }) => <Link prefetch={false} key={slug} href={`/collections/${slug}`}><StoreIcon name={slug} size={23} />{name}</Link>)}
             </nav>
             {featured.length > 0 && (
               <div className={styles.products}>
@@ -157,23 +178,23 @@ export default async function HomePage() {
         {collectionFeatures.length > 0 && <section className={`${styles.shell} ${styles.section} ${styles.collections}`} aria-labelledby="home-collections">
           <div className={styles.sectionHeading}>
             <h2 id="home-collections">Collections</h2>
-            <Link prefetch={false} href="/collections" className={styles.textLink}>All collections <Arrow diagonal /></Link>
+            <Link prefetch={false} href="/collections" className={styles.textLink}>View all <StoreIcon name="arrow-right" size={17} /></Link>
           </div>
           <ul className={styles.collectionGrid}>
-            {collectionFeatures.map(({ slug, title, note, image, tone }, index) => (
+            {collectionFeatures.map(({ slug, title, note, image }, index) => (
               <li key={slug}>
-                <Link prefetch={false} href={`/collections/${slug}`} className={`${styles.collectionLink} ${collectionStyles.tone}`} data-tone={tone}>
+                <Link prefetch={false} href={`/collections/${slug}`} className={styles.collectionLink}>
                   <div className={styles.collectionImage}>
                     <Image src={image} alt="" fill sizes={collectionFeatures.length === 1
                       ? '(max-width: 1440px) 90vw, 1280px'
                       : index === 0
                         ? '(max-width: 767px) 92vw, (max-width: 1440px) 51vw, 724px'
-                        : '(max-width: 767px) 41vw, (max-width: 1440px) 21vw, 270px'} />
+                        : '(max-width: 767px) 46vw, (max-width: 1440px) 23vw, 295px'} />
                   </div>
                   <div className={styles.collectionCopy}>
                     <h3>{title}</h3>
                     <p>{note}</p>
-                    <Arrow diagonal />
+                    <StoreIcon name="arrow-up-right" size={17} />
                   </div>
                 </Link>
               </li>
@@ -189,29 +210,30 @@ export default async function HomePage() {
               </div>
             </figure>
             <div className={styles.studioCopy}>
-              <h2>Inside the <em>studio.</em></h2>
-              <p>Follow a single detail from material to form in each of our jewelry design studies.</p>
+              <h2>Inside the studio</h2>
+              <p>See how a curl of wire, a folded cord or the edge of a leaf becomes a piece of jewelry.</p>
               <ul className={styles.studioEdits}>
                 {studioEdits.map(({ slug, name }) => (
                   <li key={slug}>
                     <Link prefetch={false} href={`/collections/${slug}`}>
+                      <Image src={`/products/studio/${studioNotes[slug].image}.webp`} alt="" width={60} height={60} sizes="60px" />
                       <span className={styles.editName}>{name}</span>
-                      <span className={styles.editNote}>{studioNotes[slug]}</span>
-                      <Arrow diagonal />
+                      <span className={styles.editNote}>{studioNotes[slug].note}</span>
+                      <StoreIcon name="arrow-up-right" size={17} />
                     </Link>
                   </li>
                 ))}
               </ul>
-              <Link prefetch={false} href="/studio" className={styles.textLink}>All studio collections <Arrow /></Link>
+              <Link prefetch={false} href="/studio" className={styles.textLink}>All studio collections <StoreIcon name="arrow-right" size={17} /></Link>
             </div>
           </div>
         </section>
 
         <div className={styles.help}>
           <nav aria-label="Shopping help" className={`${styles.shell} ${styles.helpLinks}`}>
-            <Link prefetch={false} href="/gift-guide">Choose a jewelry gift <Arrow diagonal /></Link>
-            <Link prefetch={false} href="/size-guide">Find your fit <Arrow diagonal /></Link>
-            <Link prefetch={false} href="/shipping">Check delivery options <Arrow diagonal /></Link>
+            <Link prefetch={false} href="/gift-guide"><StoreIcon name="gift" size={23} />Choose a jewelry gift <StoreIcon name="arrow-up-right" size={17} /></Link>
+            <Link prefetch={false} href="/size-guide"><StoreIcon name="ruler" size={23} />Find your fit <StoreIcon name="arrow-up-right" size={17} /></Link>
+            <Link prefetch={false} href="/shipping"><StoreIcon name="truck" size={23} />Check delivery options <StoreIcon name="arrow-up-right" size={17} /></Link>
           </nav>
         </div>
         <NewsletterSection />

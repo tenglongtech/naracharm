@@ -1,14 +1,22 @@
 import Link from 'next/link';
+import Image from './storefront-image';
+import { StoreIcon } from './store-icon';
 import type { ReadingEntry } from '@/lib/journal-search';
 import styles from './product-catalog.module.css';
 
-function ReadingLinks({ entries }: { entries: ReadingEntry[] }) {
+function ReadingLinks({ entries }: { entries: (ReadingEntry & { image?: string })[] }) {
   return <ul className={styles.readingList}>{entries.map((entry) => (
     <li key={entry.href}>
       <Link prefetch={false} href={entry.href}>
-        <span className={styles.readingLabel}>{entry.label}</span>
-        <strong>{entry.title} <span aria-hidden="true">↗</span></strong>
-        <span>{entry.description}</span>
+        {entry.image && (
+          <span className={styles.readingPhoto}><Image src={entry.image} alt="" fill sizes="(max-width: 639px) 76px, 104px" /></span>
+        )}
+        <span className={styles.readingCopy}>
+          <span className={styles.readingLabel}>{entry.label}</span>
+          <strong>{entry.title}</strong>
+          <span>{entry.description}</span>
+        </span>
+        <StoreIcon name="arrow-up-right" size={17} />
       </Link>
     </li>
   ))}</ul>;
@@ -22,7 +30,7 @@ export function ReadingSearchResults({ matches, topics, query }: {
   if (!query || !matches.length) {
     return (
       <nav aria-label="Journal topics" className={styles.searchTopics}>
-        <Link prefetch={false} href="/blog">Browse the journal</Link>
+        <Link prefetch={false} href="/blog"><StoreIcon name="book" size={17} />Browse the journal</Link>
         {topics.map(({ href, title }) => <Link prefetch={false} key={href} href={href}>{title}</Link>)}
       </nav>
     );

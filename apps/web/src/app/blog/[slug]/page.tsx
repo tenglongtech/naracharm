@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
 import { Breadcrumb } from '@/components/breadcrumb';
+import { StoreIcon } from '@/components/store-icon';
 import { JournalList } from '@/components/journal-list';
 import { ProductTile } from '@/components/product-tile';
 import { articleImagePaths, editorialArt, type EditorialArt } from '@/lib/editorial-art';
@@ -17,6 +18,8 @@ import { getStoryBySlug } from '@/lib/stories-data';
 import { designArticles } from '@/lib/studio-editorial';
 import { productCard } from '@/lib/catalog';
 import { pageMetadata } from '@/lib/page-metadata';
+import { GuideImage } from './guide-image';
+import styles from './guide.module.css';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -95,10 +98,10 @@ function RichParagraph({ text, catalogLinks }: { text: string; catalogLinks: Rea
 function ArticleImageCaption({ art }: { art: EditorialArt }) {
   if (!art.credit && !art.caption && !art.study) return null;
   return (
-    <figcaption className="mt-2 text-xs leading-5 text-muted">
+    <figcaption className="mt-2 text-[0.8125rem] leading-5 text-muted">
       {art.caption}
       {art.credit && <> <a href={art.credit.url} className="underline underline-offset-4">{art.credit.label}</a></>}
-      {art.study && <> <Link href={art.study.href} className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline underline-offset-4">{art.study.label} ↗</Link></>}
+      {art.study && <> <Link href={art.study.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand underline underline-offset-4">{art.study.label} <StoreIcon name="arrow-up-right" size={16} className="shrink-0" /></Link></>}
     </figcaption>
   );
 }
@@ -119,7 +122,7 @@ export default async function BlogArticlePage({ params }: Params) {
         <Breadcrumb items={[...breadcrumb, { label: 'Archived guide' }]} />
         <h1 className="mt-8 font-display text-5xl">This guide has been retired.</h1>
         <p className="mt-4 max-w-xl leading-7 text-muted">{article.description}</p>
-        <Link href={suggestion?.path ?? topicPath} className="shop-button mt-6">{suggestion?.title ?? `Browse ${topicTitle}`} ↗</Link>
+        <Link href={suggestion?.path ?? topicPath} className="shop-button mt-6">{suggestion?.title ?? `Browse ${topicTitle}`} <StoreIcon name="arrow-up-right" size={16} /></Link>
       </main><SiteFooter /></>
     );
   }
@@ -195,42 +198,47 @@ export default async function BlogArticlePage({ params }: Params) {
       {faqData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqData) }} />}
       <SiteHeader />
       <main id="main">
-        <div className="mx-auto max-w-4xl px-5 md:px-8"><Breadcrumb items={[...breadcrumb, { label: article.title }]} hideCurrentOnMobile /></div>
+        <div className={styles.shell}><Breadcrumb items={[...breadcrumb, { label: article.title }]} hideCurrentOnMobile /></div>
         <article>
-          <header className="mx-auto max-w-3xl px-5 py-7 md:py-11">
-            <Link href={topicPath} className="text-sm text-brand underline underline-offset-4">{topicTitle}</Link>
-            <h1 className="mt-4 font-display text-4xl leading-tight tracking-tight md:text-6xl">{article.title}</h1>
-            <p className="mt-4 text-lg leading-7 text-ink/90 md:text-xl md:leading-8">{article.quickAnswer || article.description}</p>
-            {comparison && <a href={`#${comparison.id}`} className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-brand underline underline-offset-4">
-              Jump to the comparison <span aria-hidden="true">↓</span>
+          <header className={`${styles.copy} ${styles.header}`}>
+            <Link href={topicPath} className={styles.topic}>{topicTitle}</Link>
+            <h1>{article.title}</h1>
+            <p className={styles.answer}>{article.quickAnswer || article.description}</p>
+            {comparison && <a href={`#${comparison.id}`} className={styles.jump}>
+              Jump to the comparison <StoreIcon name="arrow-down" size={17} />
             </a>}
-            <p className="mt-4 text-sm leading-6 text-muted">
-              By <Link href="/about" className="underline underline-offset-4">{article.author}</Link> · <time dateTime={article.publishedAt}>{formatBlogDate(article.publishedAt)}</time>
-              {article.updatedAt !== article.publishedAt && <> · Updated <time dateTime={article.updatedAt}>{formatBlogDate(article.updatedAt)}</time></>}
-              {' · '}{article.readingTime}
+            <p className={styles.meta}>
+              <span>By <Link href="/about" className="underline underline-offset-4">{article.author}</Link></span>
+              <time dateTime={article.publishedAt}>{formatBlogDate(article.publishedAt)}</time>
+              {article.updatedAt !== article.publishedAt && <span>Updated <time dateTime={article.updatedAt}>{formatBlogDate(article.updatedAt)}</time></span>}
+              <span><StoreIcon name="clock" size={14} />{article.readingTime}</span>
             </p>
+            {showContents && (
+              <nav aria-labelledby="guide-contents-title" className={styles.contents}>
+                <details>
+                  <summary id="guide-contents-title">
+                    <StoreIcon name="list" size={18} /> On this page <StoreIcon name="chevron-down" size={17} />
+                  </summary>
+                  <ul>
+                    {contents.map(({ id, heading }) => (
+                      <li key={id}><a href={`#${id}`}>{heading}</a></li>
+                    ))}
+                  </ul>
+                </details>
+              </nav>
+            )}
           </header>
           {art && (
-            <figure className="mx-auto mb-9 max-w-4xl px-5 md:px-8">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-surface">
-                <Image src={art.src} alt={art.alt} fill preload sizes="(max-width: 768px) 92vw, 830px" className={art.credit ? 'object-contain' : 'object-cover'} />
-              </div>
+            <figure className={styles.cover}>
+              <GuideImage src={art.src} alt={art.alt}>
+                <span className="relative block aspect-[3/2] overflow-hidden bg-surface">
+                  <Image src={art.src} alt={art.alt} fill preload sizes="(max-width: 942px) 92vw, 848px" className={art.credit ? 'object-contain' : 'object-cover'} />
+                </span>
+              </GuideImage>
               <ArticleImageCaption art={art} />
             </figure>
           )}
-          <div className="mx-auto max-w-3xl space-y-8 px-5 pb-10">
-            {showContents && (
-              <nav aria-labelledby="guide-contents-title" className="rounded-sm border border-border bg-surface px-5 py-4 md:px-6">
-                <h2 id="guide-contents-title" className="font-display text-xl">On this page</h2>
-                <ul className="mt-2 grid gap-x-6 text-sm leading-5 md:grid-cols-2">
-                  {contents.map(({ id, heading }) => (
-                    <li key={id}>
-                      <a href={`#${id}`} className="inline-flex min-h-11 items-center py-2 text-brand underline underline-offset-4">{heading}</a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
+          <div className={`${styles.copy} ${styles.body} space-y-9`}>
             {article.keyTakeaways?.length ? (
               <aside aria-label="Key points" className="border-l-2 border-brand px-5 md:px-6">
                 <ul className="list-disc space-y-1.5 pl-4 leading-7 text-ink/90">
@@ -248,7 +256,7 @@ export default async function BlogArticlePage({ params }: Params) {
                   <div className="mt-5">
                     <p className="mb-2 text-xs text-muted sm:hidden">Swipe across the table to compare columns.</p>
                     <div role="region" aria-label={section.table.caption ?? section.heading} tabIndex={0} className="overflow-x-auto border border-border bg-bg">
-                      <table className="w-full min-w-[26rem] border-collapse text-left text-xs sm:text-sm">
+                      <table className="w-full min-w-[26rem] border-collapse text-left text-[0.8125rem] sm:text-sm">
                         {section.table.caption && <caption className="sr-only">{section.table.caption}</caption>}
                         <thead>
                           <tr className="border-b border-border bg-surface text-ink">
@@ -272,12 +280,14 @@ export default async function BlogArticlePage({ params }: Params) {
                   </div>
                 )}
                 {section.image && (
-                  <figure className="mt-5">
-                    <Image
-                      src={section.image.src} alt={section.image.alt} width={section.image.width} height={section.image.height}
-                      sizes="(max-width: 540px) 90vw, 460px"
-                      className="h-auto w-full max-w-[460px] max-h-[34rem] rounded-sm bg-surface object-contain"
-                    />
+                  <figure className="mt-5 max-w-[460px]">
+                    <GuideImage src={section.image.src} alt={section.image.alt}>
+                      <Image
+                        src={section.image.src} alt={section.image.alt} width={section.image.width} height={section.image.height}
+                        sizes="(max-width: 540px) 90vw, 460px"
+                        className="h-auto max-h-[34rem] w-full bg-surface object-contain"
+                      />
+                    </GuideImage>
                     <ArticleImageCaption art={section.image} />
                   </figure>
                 )}
@@ -300,21 +310,21 @@ export default async function BlogArticlePage({ params }: Params) {
               <aside aria-labelledby="article-sources" className="border-y border-border py-5">
                 <h2 id="article-sources" tabIndex={-1} className="font-display text-xl">Sources</h2>
                 <ul className="mt-3 space-y-2 text-sm leading-6 text-brand">
-                  {article.sources.map(({ title, url }) => <li key={url}><a href={url} className="underline underline-offset-4">{title} <span aria-hidden="true">↗</span></a></li>)}
+                  {article.sources.map(({ title, url }) => <li key={url}><a href={url} className="underline underline-offset-4">{title} <StoreIcon name="arrow-up-right" size={15} className="inline align-text-bottom" /></a></li>)}
                 </ul>
               </aside>
             ) : null}
             <aside aria-label="About the author" className="border-t border-border pt-5 text-sm leading-6 text-muted">
               <p>
                 Written by <Link href="/about" className="font-medium text-ink underline underline-offset-4">Nara Charm Studio</Link> — heritage-inspired jewelry design, natural stone curation, and practical fit &amp; care notes.{' '}
-                <Link href="/our-craft" className="text-brand underline underline-offset-4">Read our craft notes ↗</Link>
+                <Link href="/our-craft" className="text-brand underline underline-offset-4">Read our craft notes <StoreIcon name="arrow-up-right" size={15} className="inline align-text-bottom" /></Link>
               </p>
             </aside>
             {onwardLinks.length > 0 && (
               <div className="flex flex-wrap gap-x-5 gap-y-1">
                 {onwardLinks.map(({ path, title }) => (
                   <Link key={path} href={path} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand underline underline-offset-4">
-                    {title} <span aria-hidden="true">↗</span>
+                    {title} <StoreIcon name="arrow-up-right" size={16} className="shrink-0" />
                   </Link>
                 ))}
               </div>
@@ -332,7 +342,7 @@ export default async function BlogArticlePage({ params }: Params) {
           </section>
         )}
         {relatedArticles.length > 0 && (
-          <section className="mx-auto max-w-3xl px-5 py-10">
+          <section className={`${styles.copy} py-10`}>
             <h2 className="mb-5 font-display text-3xl">Keep reading</h2>
             <JournalList articles={relatedArticles} />
           </section>

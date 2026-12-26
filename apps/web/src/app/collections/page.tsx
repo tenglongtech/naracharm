@@ -3,7 +3,8 @@ import Link from 'next/link';
 import Image from '@/components/storefront-image';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
 import { StudioCollectionGrid } from '@/components/studio-collections';
-import { CATEGORIES } from '@/lib/categories';
+import { CategoryNavigation } from '@/components/category-landing-nav';
+import { StoreIcon } from '@/components/store-icon';
 import { COLLECTION_EDITORIALS } from '@/lib/collection-editorials';
 import { isExternalProductImage } from '@/lib/product-media';
 import { absoluteUrl, serializeJsonLd } from '@/lib/seo';
@@ -23,10 +24,6 @@ export const metadata = pageMetadata({
   path: '/collections',
   image: { url: hero.src, width: 1536, height: 1024, alt: hero.alt },
 });
-
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
-}
 
 export default async function CollectionsIndexPage() {
   const [collections, products] = await Promise.all([getAllCollections(), getActiveProducts()]);
@@ -68,11 +65,11 @@ export default async function CollectionsIndexPage() {
       <main id="main" className={styles.index}>
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
-            <h1>Jewelry <em>collections.</em></h1>
-            <p>Discover the stone, silver and woven cord behind each collection. Browse pieces to wear, then see what’s taking shape in the studio.</p>
+            <h1>Jewelry <em>collections</em></h1>
+            <p>Browse jewelry by material and technique, from carved lotus pendants to braided cord.</p>
             <div className={styles.heroLinks}>
-              {shopCollections.length ? <a href="#shop-collections" className={styles.primaryLink}>Explore the collections <span aria-hidden="true">↓</span></a> : null}
-              <a href="#design-collections" className={styles.textLink}>Studio designs <span aria-hidden="true">↓</span></a>
+              {shopCollections.length ? <a href="#shop-collections" className={styles.primaryLink}>Shop collections <StoreIcon name="arrow-down" size={16} /></a> : null}
+              <a href="#design-collections" className={styles.textLink}>Studio designs <StoreIcon name="arrow-down" size={16} /></a>
             </div>
           </div>
           <figure className={styles.heroImage}>
@@ -80,40 +77,32 @@ export default async function CollectionsIndexPage() {
           </figure>
         </header>
 
-        <nav aria-label="Shop by category" className={styles.categoryBar}>
-          <ul className={styles.shell}>
-            {CATEGORIES.map(({ slug, name }) => (
-              <li key={slug}><Link prefetch={false} href={`/collections/${slug}`}>{name} <Arrow /></Link></li>
-            ))}
-          </ul>
-        </nav>
+        <CategoryNavigation />
 
         {shopCollections.length > 0 && (
           <section id="shop-collections" aria-labelledby="shop-collections-title" className={`${styles.shell} ${styles.section}`} tabIndex={-1}>
             <div className={styles.sectionHeading}>
               <h2 id="shop-collections-title">Shop collections</h2>
-              <Link prefetch={false} href="/shop" className={styles.textLink}>Shop all jewelry <Arrow /></Link>
+              <Link prefetch={false} href="/shop" className={styles.textLink}>Shop all jewelry <StoreIcon name="arrow-up-right" size={17} /></Link>
             </div>
 
             {features.length > 0 && (
-              <>
-                <ul className={styles.features}>
-                  {features.map(({ slug, title, note, image, tone }) => (
-                    <li key={slug}>
-                      <Link prefetch={false} href={`/collections/${slug}`} className={`${styles.feature} ${tones.tone}`} data-tone={tone}>
-                        <div className={styles.featureImage}>
-                          <Image src={image} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1439px) 30vw, 420px" />
-                        </div>
-                        <div className={styles.featureCopy}>
-                          <h3>{title}</h3>
-                          <p>{note}</p>
-                          <Arrow />
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </>
+              <ul className={styles.features}>
+                {features.map(({ slug, title, note, image, tone }) => (
+                  <li key={slug}>
+                    <Link prefetch={false} href={`/collections/${slug}`} className={`${styles.feature} ${tones.tone}`} data-tone={tone}>
+                      <div className={styles.featureImage}>
+                        <Image src={image} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1439px) 30vw, 420px" />
+                      </div>
+                      <div className={styles.featureCopy}>
+                        <h3>{title}</h3>
+                        <p>{note}</p>
+                        <StoreIcon name="arrow-up-right" size={17} />
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
 
             {directory.length > 0 && (
@@ -132,7 +121,7 @@ export default async function CollectionsIndexPage() {
                           <h3>{name}</h3>
                           <p>{productCount} {productCount === 1 ? 'piece' : 'pieces'}</p>
                         </div>
-                        <Arrow />
+                        <StoreIcon name="arrow-up-right" size={17} />
                       </Link>
                     </li>
                   );
@@ -146,11 +135,10 @@ export default async function CollectionsIndexPage() {
           <div className={`${styles.shell} ${styles.section}`}>
             <div className={styles.sectionHeading}>
               <h2 id="design-collections-title">Studio designs</h2>
-              <Link prefetch={false} href="/studio" className={styles.textLink}>Visit the studio <Arrow /></Link>
+              <Link prefetch={false} href="/studio" className={styles.textLink}>Visit the studio <StoreIcon name="arrow-up-right" size={17} /></Link>
             </div>
-            <p className={styles.studioLead}>Early previews of upcoming jewelry, organized by material, pattern and silhouette.</p>
+            <p className={styles.studioLead}>Look closer at a single detail, from a bend in a wire to the fold of a silk ribbon.</p>
             <StudioCollectionGrid />
-            <Link prefetch={false} href="/collections/studio-edit" className={`${styles.textLink} ${styles.studioEdit}`}>Original Studio Edit <Arrow /></Link>
           </div>
         </section>
       </main>

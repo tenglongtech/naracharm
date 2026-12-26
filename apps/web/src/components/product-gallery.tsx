@@ -1,12 +1,13 @@
 'use client';
 
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import Link from 'next/link';
 import Image from '@/components/storefront-image';
 import { inquiryPath } from '@/lib/product-inquiry';
 import { isExternalProductImage, variantProductMedia } from '@/lib/product-media';
 import { variantTitle, type StorefrontVariant } from '@/lib/storefront-offer';
 import { useProductVariant } from './use-product-variant';
+import { StoreIcon } from './store-icon';
 import styles from './product-gallery.module.css';
 
 type GalleryVariant = Pick<StorefrontVariant, 'sku' | 'name' | 'photoUrls'>;
@@ -82,7 +83,7 @@ export function VariantProductGallery({ name, slug, media, variant, variants, fa
 }
 
 export function ProductPhotoInquiryLink({ href }: { href: string }) {
-  return <Link prefetch={false} href={href} className={styles.photoInquiry}>Ask for a close-up photo <span aria-hidden="true">↗</span></Link>;
+  return <Link prefetch={false} href={href} className={styles.photoInquiry}>Ask for a close-up photo <StoreIcon name="arrow-up-right" size={16} /></Link>;
 }
 
 export function ProductGallery({ name, images, kind, preview = false, photoInquiry, showCaption = true }: {
@@ -97,6 +98,8 @@ export function ProductGallery({ name, images, kind, preview = false, photoInqui
   const [expanded, setExpanded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogId = useId();
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const multiple = images.length > 1;
   const src = images[selected];
   if (!src) return null;
 
@@ -109,15 +112,33 @@ export function ProductGallery({ name, images, kind, preview = false, photoInqui
     setExpanded(true);
   }
 
-  const enlargeButton = (
-    <button type="button" className={styles.enlarge} aria-controls={dialogId} aria-haspopup="dialog" onClick={enlarge}>
-      <span aria-hidden="true">⤢</span> Enlarge
-    </button>
-  );
+  function step(direction: number) {
+    setSelected((index) => (index + direction + images.length) % images.length);
+  }
+
+  function beginSwipe(event: TouchEvent) {
+    const touch = event.touches[0];
+    touchStart.current = multiple && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+  }
+
+  function endSwipe(event: TouchEvent) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.touches.length) return;
+    const touch = event.changedTouches[0];
+    const distance = touch.clientX - start.x;
+    if (Math.abs(distance) >= 42 && Math.abs(distance) > Math.abs(touch.clientY - start.y) * 1.5) {
+      step(distance < 0 ? 1 : -1);
+    }
+  }
+
+  const position = multiple && <span className={styles.position} aria-live="polite" aria-atomic="true">
+    <span className="sr-only">{alt}, image </span>{selected + 1} / {images.length}
+  </span>;
 
   return (
     <figure className={styles.gallery} data-views={images.length > 1 ? 'multiple' : 'single'} data-preview={preview || undefined}>
-      <div className={styles.frame} data-image-kind={kind}>
+      <div className={styles.frame} onTouchStart={beginSwipe} onTouchEnd={endSwipe}>
         <Image
           key={src} src={src} alt={alt} unoptimized={isExternalProductImage(src)} fill
           preload={selected === 0} loading={selected === 0 ? undefined : 'eager'}
@@ -125,7 +146,9 @@ export function ProductGallery({ name, images, kind, preview = false, photoInqui
             ? '(max-width: 767px) calc(100vw - 36px), (max-width: 1351px) 43vw, 565px'
             : '(max-width: 767px) calc(100vw - 36px), (max-width: 1351px) 49vw, 640px'}
         />
-        {(!preview || !showCaption) && enlargeButton}
+        <button type="button" className={styles.enlarge} aria-label="Enlarge" aria-controls={dialogId} aria-haspopup="dialog" onClick={enlarge}>
+          <span><StoreIcon name="expand" size={19} /></span>
+        </button>
       </div>
       {images.length > 1 && (
         <div role="group" aria-label="Product image views" className={styles.thumbnails}>
@@ -137,18 +160,28 @@ export function ProductGallery({ name, images, kind, preview = false, photoInqui
               </button>
             );
           })}
+          {position}
         </div>
       )}
-      <dialog id={dialogId} ref={dialog} aria-label={`${name} image viewer`} onClose={() => setExpanded(false)} className={styles.dialog}>
-        <div className={styles.viewer}>
-          <button type="button" className={styles.close} onClick={() => dialog.current?.close()}>Close <span aria-hidden="true">×</span></button>
+      <dialog id={dialogId} ref={dialog} aria-label={`${name} image viewer`} onClose={() => setExpanded(false)} className={styles.dialog}
+        onKeyDown={(event) => {
+          if (!multiple || event.altKey || event.metaKey || event.ctrlKey) return;
+          if (event.key === 'ArrowLeft') step(-1);
+          if (event.key === 'ArrowRight') step(1);
+        }}>
+        <div className={styles.viewer} onTouchStart={beginSwipe} onTouchEnd={endSwipe}>
+          <button type="button" aria-label="Close" className={styles.close} onClick={() => dialog.current?.close()}><StoreIcon name="close" size={20} /></button>
           {expanded && <Image src={src} alt={alt} unoptimized={isExternalProductImage(src)} fill loading="eager" sizes="(max-width: 767px) 95vw, 760px" />}
         </div>
+        {multiple && <div className={styles.viewerControls}>
+          <button type="button" aria-label="Previous image" onClick={() => step(-1)}><StoreIcon name="chevron-left" /></button>
+          {position}
+          <button type="button" aria-label="Next image" onClick={() => step(1)}><StoreIcon name="chevron-right" /></button>
+        </div>}
       </dialog>
       {showCaption && (preview || detail || photoInquiry) && (
         <figcaption className={styles.caption}>
-          <span>{detail ? `${detail}.` : preview ? 'Upcoming studio design.' : 'Want to see this piece in hand?'}</span>
-          {preview && enlargeButton}
+          {detail ? <span>{detail}.</span> : preview && <span>Upcoming studio design.</span>}
           {photoInquiry && <ProductPhotoInquiryLink href={photoInquiry} />}
         </figcaption>
       )}

@@ -2,7 +2,10 @@ import Link from 'next/link';
 import Image from '@/components/storefront-image';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { ProductTile, type ProductCard } from '@/components/product-tile';
-import { CATEGORIES, type Category } from '@/lib/categories';
+import type { Category } from '@/lib/categories';
+import { CategoryNavigation } from './category-landing-nav';
+import { StoreIcon } from './store-icon';
+import { editorialArt } from '@/lib/editorial-art';
 import { CATEGORY_EDITORIAL } from '@/lib/category-editorial';
 import { absoluteUrl, serializeJsonLd } from '@/lib/seo';
 import tones from '@/app/collection-tones.module.css';
@@ -11,6 +14,10 @@ import styles from './category-landing.module.css';
 export function CategoryLanding({ category, products }: { category: Category; products: ProductCard[] }) {
   const { slug, name, heroSubtitle, seoDescription } = category;
   const { tone, image, guides } = CATEGORY_EDITORIAL[slug];
+  const leadingGuideArt = editorialArt(guides[0]) ?? {
+    src: '/editorial/nara-bracelet-cord-care.webp',
+    alt: 'Cord and knot between two bracelet beads',
+  };
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -37,8 +44,8 @@ export function CategoryLanding({ category, products }: { category: Category; pr
               <h1>{name}</h1>
               <p>{heroSubtitle}</p>
               <div className={styles.actions}>
-                <a href="#category-pieces" className={styles.primaryLink}>Browse the pieces <span aria-hidden="true">↓</span></a>
-                <a href="#category-guides" className={styles.textLink}>What to look for <span aria-hidden="true">↓</span></a>
+                <a href="#category-pieces" className={styles.primaryLink}>Browse pieces <StoreIcon name="arrow-down" size={15} /></a>
+                <a href="#category-guides" className={styles.textLink}>Choosing tips <StoreIcon name="arrow-down" size={15} /></a>
               </div>
             </div>
             <figure className={styles.artwork}>
@@ -48,15 +55,7 @@ export function CategoryLanding({ category, products }: { category: Category; pr
         </div>
       </header>
 
-      <nav aria-label="Shop by category" className={styles.categoryBar}>
-        <ul className={styles.shell}>
-          {CATEGORIES.map(({ slug: itemSlug, name: itemName }) => (
-            <li key={itemSlug}>
-              <Link prefetch={false} href={`/collections/${itemSlug}`} aria-current={itemSlug === slug ? 'page' : undefined}>{itemName}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <CategoryNavigation current={slug} />
 
       <div className={`${styles.shell} ${styles.layout}`}>
         <section id="category-pieces" aria-labelledby="category-pieces-title" tabIndex={-1}>
@@ -74,7 +73,7 @@ export function CategoryLanding({ category, products }: { category: Category; pr
           ) : (
             <>
               <p>This category is between listings.</p>
-              <Link prefetch={false} href="/shop" className={styles.textLink}>Browse all jewelry <span aria-hidden="true">↗</span></Link>
+              <Link prefetch={false} href="/shop" className={styles.textLink}>Browse all jewelry <StoreIcon name="arrow-up-right" size={16} /></Link>
             </>
           )}
         </section>
@@ -82,16 +81,21 @@ export function CategoryLanding({ category, products }: { category: Category; pr
         <aside id="category-guides" aria-labelledby="category-guides-title" className={styles.guides} tabIndex={-1}>
           <h2 id="category-guides-title">Before you choose</h2>
           <ul>
-            {guides.map(({ slug: guide, label, note }) => (
+            {guides.map(({ slug: guide, label, note }, index) => (
               <li key={guide}>
                 <Link prefetch={false} href={`/blog/${guide}`} className={styles.guideLink}>
-                  <span>{label}</span><span aria-hidden="true">↗</span>
+                  {index === 0 && (
+                    <span className={styles.guideImage}>
+                      <Image src={leadingGuideArt.src} alt="" fill sizes="(max-width: 639px) 90vw, (max-width: 979px) 44vw, 308px" />
+                    </span>
+                  )}
+                  <span className={styles.guideLabel}>{label} <StoreIcon name="arrow-up-right" size={16} /></span>
+                  <span className={styles.guideNote}>{note}</span>
                 </Link>
-                <p>{note}</p>
               </li>
             ))}
           </ul>
-          <Link prefetch={false} href="/studio" className={styles.textLink}>Explore studio designs <span aria-hidden="true">↗</span></Link>
+          <Link prefetch={false} href="/studio" className={styles.textLink}>Explore studio designs <StoreIcon name="arrow-up-right" size={16} /></Link>
         </aside>
       </div>
     </main>

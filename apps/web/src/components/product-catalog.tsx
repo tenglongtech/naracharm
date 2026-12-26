@@ -12,6 +12,7 @@ import { siteConfig } from '@/lib/site-config';
 import { ProductTile } from './product-tile';
 import { searchReading, type ReadingEntry } from '@/lib/journal-search';
 import { ReadingSearchResults } from './reading-search-results';
+import { StoreIcon } from './store-icon';
 import styles from './product-catalog.module.css';
 
 const locationChanged = 'naracharm:catalog-location';
@@ -165,13 +166,16 @@ export function ProductCatalog({ products, collections, defaultView = 'all', rea
 
   const searchField = (
     <label className={styles.search}>
-      {readingIndex ? 'Search guides, designs and jewelry' : 'Search jewelry'}
-      <input
-        id="catalog-search-input" type="search" value={filters.query} maxLength={catalogQueryLimit}
-        onChange={(event) => updateQuery(event.target.value)}
-        onBlur={() => { editingQuery.current = false; }}
-        placeholder={readingIndex ? 'Try wrist size, dyed howlite or a piece name' : 'Try silver bracelets or an item code'}
-      />
+      {readingIndex ? 'Search guides, designs and jewelry' : <span className="sr-only">Search jewelry</span>}
+      <span className={styles.searchBox}>
+        <StoreIcon name="search" size={19} />
+        <input
+          id="catalog-search-input" type="search" value={filters.query} maxLength={catalogQueryLimit}
+          onChange={(event) => updateQuery(event.target.value)}
+          onBlur={() => { editingQuery.current = false; }}
+          placeholder={readingIndex ? 'Try wrist size or dyed howlite' : 'Search jewelry or item code'}
+        />
+      </span>
     </label>
   );
 
@@ -198,8 +202,9 @@ export function ProductCatalog({ products, collections, defaultView = 'all', rea
         </div>
 
         <button type="button" className={styles.disclosure} aria-controls={facetsId} aria-expanded={facetOpen} onClick={() => setFacetOpen((open) => !open)}>
+          <StoreIcon name="filter" size={18} />
           <span>Filters and sorting {facetCount ? '(' + facetCount + ')' : ''}</span>
-          <span aria-hidden="true">{facetOpen ? '−' : '+'}</span>
+          <StoreIcon name="chevron-down" size={17} />
         </button>
         <div id={facetsId} className={styles.facets} data-open={facetOpen}>
           <label>Category
@@ -225,6 +230,16 @@ export function ProductCatalog({ products, collections, defaultView = 'all', rea
               {sortOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
+          <button type="button" className={styles.applyFilters} onClick={() => {
+            setFacetOpen(false);
+            requestAnimationFrame(() => {
+              resultSummary.current?.focus({ preventScroll: true });
+              resultSummary.current?.scrollIntoView({ block: 'start' });
+            });
+          }}>
+            {matches.length ? `View ${matches.length} ${matches.length === 1 ? 'piece' : 'pieces'}` : 'Close filters'}
+            <StoreIcon name="arrow-right" size={17} />
+          </button>
         </div>
       </div>
       {facetCount > 0 && (
@@ -235,7 +250,7 @@ export function ProductCatalog({ products, collections, defaultView = 'all', rea
                 update(clear);
                 resultSummary.current?.focus();
               }}>
-                <span>{label}</span><span aria-hidden="true">×</span>
+                <span>{label}</span><StoreIcon name="close" size={14} />
               </button>
             </li>
           ))}
@@ -281,13 +296,13 @@ export function ProductCatalog({ products, collections, defaultView = 'all', rea
       )}
       {visible.length < matches.length && (
         <div className={styles.more}>
-          <button type="button" className="shop-button" onClick={showMore}>Show more pieces <span aria-hidden="true">↓</span></button>
+          <button type="button" className="shop-button" onClick={showMore}>Show more pieces <StoreIcon name="plus" size={17} /></button>
         </div>
       )}
       <div className={styles.footerLinks}>
-        <Link href="/collections">Browse all collections <span aria-hidden="true">↗</span></Link>
-        <Link href="/studio">Explore studio designs <span aria-hidden="true">↗</span></Link>
-        <Link href="/size-guide">Jewelry size guide <span aria-hidden="true">↗</span></Link>
+        <Link href="/collections">Browse all collections <StoreIcon name="arrow-up-right" size={16} /></Link>
+        <Link href="/studio">Explore studio designs <StoreIcon name="arrow-up-right" size={16} /></Link>
+        <Link href="/size-guide">Jewelry size guide <StoreIcon name="ruler" size={17} /></Link>
       </div>
     </section>
   );

@@ -1,11 +1,11 @@
 .guide {
-  --paper: #fbf7ef;
-  --soft: #f1e7d9;
-  --ink: #352923;
-  --muted: #5e4a40;
-  --accent: #843e35;
-  --line: #dfd3c4;
-  --gutter: clamp(1.125rem, 5.5vw, 5rem);
+  --paper: var(--color-bg);
+  --soft: var(--color-surface);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --accent: var(--color-brand);
+  --line: var(--color-border);
+  --gutter: var(--site-gutter);
   background: var(--paper);
   color: var(--ink);
 }
@@ -61,11 +61,11 @@
   margin-top: 1.15rem;
   padding-inline: 1rem;
   background: var(--accent);
-  color: #fff9ed;
+  color: var(--color-bg);
 }
 
 .primaryLink:hover {
-  background: #632f28;
+  background: var(--brand-hover);
 }
 
 .textLink {
@@ -77,7 +77,7 @@
 .textLink:hover,
 .jumpBar a:hover,
 .choiceGrid h3 a:hover {
-  color: #5e2c26;
+  color: var(--brand-hover);
 }
 
 .heroImage {
@@ -97,7 +97,7 @@
   right: 0.65rem;
   bottom: 0.65rem;
   padding: 0.22rem 0.45rem;
-  background: #352923;
+  background: var(--color-ink);
   color: #fff5e8;
   font-size: 0.6875rem;
 }

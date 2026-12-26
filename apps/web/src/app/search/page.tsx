@@ -5,6 +5,7 @@ import { getActiveProducts, getAllCollections } from '@/lib/storefront';
 import { catalogEntry } from '@/lib/catalog';
 import { BLOG_ARTICLES, isPublishedGuide } from '@/lib/blog-data';
 import { JOURNAL_TOPICS } from '@/lib/journal-topics';
+import { editorialArt } from '@/lib/editorial-art';
 import { designArticles } from '@/lib/studio-editorial';
 import type { ReadingEntry } from '@/lib/journal-search';
 import styles from '../catalog-page.module.css';
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
 };
 
 const readingIndex: ReadingEntry[] = [
-  ...JOURNAL_TOPICS.map(({ slug, title, description }) => ({
-    href: `/blog/topic/${slug}`, title, description, label: 'Journal topic',
+  ...JOURNAL_TOPICS.map(({ slug, title, description, cover }) => ({
+    href: `/blog/topic/${slug}`, title, description, label: 'Journal topic', image: cover.src,
   })),
   ...BLOG_ARTICLES.filter(isPublishedGuide).map(({ slug, title, description, category, keywords }) => ({
-    href: `/blog/${slug}`, title, description, label: category, keywords: keywords.join(' '),
+    href: `/blog/${slug}`, title, description, label: category, keywords: keywords.join(' '), image: editorialArt({ slug })?.src,
   })),
 ];
 

@@ -1,11 +1,11 @@
 .page {
-  --brand-paper: #faf6ee;
-  --brand-cream: #f1e7da;
-  --brand-ink: #392c26;
-  --brand-muted: #625047;
-  --brand-red: #873e34;
-  --brand-line: #dfd4c5;
-  --brand-gutter: clamp(1.125rem, 5.5vw, 5rem);
+  --brand-paper: var(--color-bg);
+  --brand-cream: var(--color-surface);
+  --brand-ink: var(--color-ink);
+  --brand-muted: var(--color-muted);
+  --brand-red: var(--color-brand);
+  --brand-line: var(--color-border);
+  --brand-gutter: var(--site-gutter);
   color: var(--brand-ink);
   background: var(--brand-paper);
 }
@@ -69,12 +69,12 @@
 
 .primaryLink {
   padding-inline: 0.95rem;
-  color: #fff8ea;
+  color: var(--color-bg);
   background: var(--brand-red);
 }
 
 .primaryLink:hover {
-  background: #673027;
+  background: var(--brand-hover);
 }
 
 .textLink {
@@ -84,7 +84,7 @@
 }
 
 .textLink:hover {
-  color: #602e25;
+  color: var(--brand-hover);
 }
 
 .aboutPortrait,
@@ -192,7 +192,7 @@
 
 .storyPanel {
   border-block: 1px solid var(--brand-line);
-  background: #f1e8dc;
+  background: var(--color-surface);
 }
 
 .storyGrid,
@@ -280,7 +280,7 @@
 
 .craftHero {
   color: #fff2df;
-  background: #2d3e35;
+  background: var(--color-pine);
 }
 
 .craftSpread {

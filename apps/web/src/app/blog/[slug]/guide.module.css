@@ -1,0 +1,224 @@
+.shell,
+.copy,
+.cover {
+  width: min(100% - 2 * var(--site-gutter), 53rem);
+  margin-inline: auto;
+}
+
+.copy {
+  max-width: 44rem;
+}
+
+.header {
+  padding-block: clamp(1.45rem, 3vw, 2.75rem) 1.5rem;
+}
+
+.topic {
+  color: var(--color-brand);
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.topic:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.header h1 {
+  margin-block: 0.7rem 0.95rem;
+  font-size: clamp(2.125rem, 4.1vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+
+.answer {
+  font-size: clamp(1.03rem, 1.45vw, 1.18rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.meta,
+.meta span,
+.jump,
+.contents summary,
+.toolbar,
+.toolbar button {
+  display: flex;
+  align-items: center;
+}
+
+.meta {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.meta span {
+  gap: 0.28rem;
+}
+
+.jump {
+  width: fit-content;
+  min-height: 44px;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  color: var(--color-brand);
+  font-size: 0.925rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.contents {
+  margin-top: 1.2rem;
+  border-block: 1px solid var(--color-border);
+}
+
+.contents summary {
+  gap: 0.6rem;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.contents summary::-webkit-details-marker { display: none; }
+
+.contents summary svg { color: var(--color-brand); }
+.contents summary svg:last-child { margin-left: auto; }
+.contents details[open] summary svg:last-child { transform: rotate(180deg); }
+
+.contents ul {
+  display: grid;
+  padding-bottom: 0.5rem;
+  column-gap: 1.5rem;
+}
+
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-brand);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.contents a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 720px) {
+  .contents ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cover { margin-bottom: 2rem; }
+
+.enlarge {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.enlarge > span:last-child {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border-radius: 50%;
+}
+
+.enlarge:hover > span:last-child {
+  color: var(--color-brand);
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+:global(html):has(.viewer[open]) { overflow: hidden; }
+
+.toolbar {
+  gap: 1.75rem;
+  justify-content: flex-end;
+  padding: 0.5rem var(--site-gutter);
+}
+
+.toolbar button {
+  min-height: 44px;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.viewer :focus-visible { outline-color: var(--color-bg); }
+.pan {
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -2px;
+}
+
+.preview {
+  position: relative;
+  height: 100%;
+}
+
+.preview[data-zoomed="true"] {
+  width: max(155%, 54rem);
+  height: 155%;
+}
+
+.body {
+  padding-bottom: 3rem;
+  overflow-wrap: break-word;
+}
+
+.body h2 {
+  font-weight: 400;
+  line-height: 1.17;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.body table { overflow-wrap: normal; }
+
+.body tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--color-bg);
+  box-shadow: inset -1px 0 var(--color-border);
+}
+
+.body thead th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--color-surface);
+  box-shadow: inset -1px 0 var(--color-border);
+}

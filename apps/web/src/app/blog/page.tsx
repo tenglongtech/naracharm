@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata';
 import Link from 'next/link';
 import Image from '@/components/storefront-image';
+import { StoreIcon } from '@/components/store-icon';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
 import { getArticleBySlug, getArticlesByCategory, isPublishedGuide } from '@/lib/blog-data';
 import { editorialArt } from '@/lib/editorial-art';
@@ -53,27 +54,29 @@ export default function BlogPage() {
             <div className={styles.intro}>
               <h1>The Nara <em>Journal.</em></h1>
               <p>Practical guides to fit, care and wearing jewelry, with a closer look at the materials and motifs behind each piece.</p>
-              <a className={styles.topicJump} href="#journal-topics">Browse topics <span aria-hidden="true">↓</span></a>
-              <nav aria-label="Common jewelry questions" className={styles.quickLinks}>
-                <ul>
-                  {startingGuides.map(({ slug, label }) => (
-                    <li key={slug}><Link href={`/blog/${slug}`}>{label} <span aria-hidden="true">↗</span></Link></li>
-                  ))}
-                </ul>
-              </nav>
+              <a className={styles.topicJump} href="#journal-topics">Browse topics <StoreIcon name="arrow-down" size={17} /></a>
             </div>
+            <nav aria-label="Common jewelry questions" className={styles.quickLinks}>
+              <ul>
+                {startingGuides.map(({ slug, label }) => (
+                  <li key={slug}>
+                    <Link href={`/blog/${slug}`}>{label} <StoreIcon name="arrow-up-right" size={16} /></Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             {lead && isPublishedGuide(lead) && (
               <article className={styles.lead}>
                 <Link href={`/blog/${lead.slug}`}>
                   {leadArt && (
                     <div className={styles.leadImage}>
-                      <Image src={leadArt.src} alt="" fill preload sizes="(max-width: 799px) 90vw, (max-width: 1439px) 50vw, 728px" />
+                      <Image src={leadArt.src} alt={leadArt.alt} fill preload sizes="(max-width: 799px) 91vw, (max-width: 1439px) 50vw, 680px" />
                     </div>
                   )}
                   <div className={styles.leadCopy}>
-                    <p>{lead.category} <span aria-hidden="true">·</span> {lead.readingTime}</p>
+                    <p>{lead.category} <StoreIcon name="clock" size={14} /> {lead.readingTime}</p>
                     <h2>{lead.title}</h2>
-                    <span aria-hidden="true">↗</span>
+                    <StoreIcon name="arrow-up-right" size={19} />
                   </div>
                 </Link>
               </article>
@@ -88,19 +91,19 @@ export default function BlogPage() {
               const guides = getArticlesByCategory(topic.category);
               const featured = guides.find(({ slug }) => slug === topic.featured && slug !== lead?.slug);
               return (
-                <li key={topic.slug} className={styles.topic} style={{ backgroundColor: topic.backdrop }}>
+                <li key={topic.slug} className={styles.topic}>
                   <Link href={`/blog/topic/${topic.slug}`} className={styles.topicLink}>
                     <div className={styles.topicImage}>
-                      <Image src={topic.cover.src} alt="" fill sizes="(max-width: 479px) 31vw, (max-width: 1439px) 16vw, 175px" />
+                      <Image src={topic.cover.src} alt="" fill sizes="(max-width: 639px) 27vw, (max-width: 959px) 22vw, (max-width: 1439px) 15vw, 194px" />
                     </div>
                     <div className={styles.topicCopy}>
                       <h3>{topic.title}</h3>
                       <p>{topic.description}</p>
                       <span>{guides.length} {guides.length === 1 ? 'guide' : 'guides'}</span>
                     </div>
-                    <span aria-hidden="true">↗</span>
+                    <StoreIcon name="arrow-up-right" size={19} />
                   </Link>
-                  {featured && <Link href={`/blog/${featured.slug}`} className={styles.topicGuide}>{featured.title} <span aria-hidden="true">↗</span></Link>}
+                  {featured && <Link href={`/blog/${featured.slug}`} className={styles.topicGuide}>{featured.title}</Link>}
                 </li>
               );
             })}

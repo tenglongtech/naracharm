@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
+import Image from '@/components/storefront-image';
+import { StoreIcon } from '@/components/store-icon';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { ProductTile } from '@/components/product-tile';
 import { ProductMeasurementsLink, ProductPurchase } from '@/components/add-to-cart-form';
@@ -19,13 +21,12 @@ import { designInquiryPath, inquiryPath } from '@/lib/product-inquiry';
 import { materialDetail } from '@/lib/product-copy';
 import { siteConfig } from '@/lib/site-config';
 import { freeShippingFromLabel, RETURN_WINDOW_DAYS, shippingDestinationsLabel, standardShippingLabel } from '@/lib/store-policies';
-import { COLLECTION_EDITORIALS } from '@/lib/collection-editorials';
 import { STUDIO_SERIES } from '@/lib/studio-designs';
 import { designArticles } from '@/lib/studio-editorial';
 import { getArticleBySlug, isPublishedGuide } from '@/lib/blog-data';
+import { editorialArt } from '@/lib/editorial-art';
 import { CATEGORIES } from '@/lib/categories';
 import { CATEGORY_EDITORIAL } from '@/lib/category-editorial';
-import collectionStyles from '../../collection-tones.module.css';
 import styles from './product-detail.module.css';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -111,7 +112,6 @@ export default async function ProductPage({ params }: Params) {
     ? { href: `/collections/${product.collectionSlug}`, label: product.collectionName }
     : undefined;
   const series = STUDIO_SERIES.find((item) => item.slug === product.collectionSlug);
-  const editorial = COLLECTION_EDITORIALS.find((item) => item.slug === product.collectionSlug);
   const sharedMedia = { primaryImage: product.primaryImage, images: product.images.length ? product.images : product.primaryImage ? [product.primaryImage] : [], imageKind: product.imageKind };
   const gallery = variantProductMedia({ ...sharedMedia, availability: product.availability }, product.variant);
   const photoInquiry = !isPreview && gallery.imageKind !== 'photo'
@@ -137,6 +137,7 @@ export default async function ProductPage({ params }: Params) {
   const guideSlug = designArticle?.guide ?? series?.relatedGuide ?? buyingGuides[slug] ?? categoryGuide?.slug;
   const article = guideSlug ? getArticleBySlug(guideSlug) : undefined;
   const guide = article && isPublishedGuide(article) ? article : undefined;
+  const guideImage = guide && editorialArt(guide);
   const catalog = await getActiveProducts();
   const sharedIllustration = !isPreview && !variantGallery && gallery.imageKind === 'illustration' && gallery.images[0]
     ? catalog.find((item) => item.slug !== slug && item.availability !== 'preview'
@@ -159,7 +160,7 @@ export default async function ProductPage({ params }: Params) {
         } : checkoutEnabled ? productSchema(product) : catalogProductSchema(product)
       ) }} />}
       <SiteHeader />
-      <main id="main" className={editorial ? `${styles.page} ${collectionStyles.tone}` : styles.page} data-tone={editorial?.tone}>
+      <main id="main" className={styles.page}>
         <div className={`${styles.shell} ${styles.crumb}`}>
           <Breadcrumb items={[
             isPreview ? { label: 'Studio', href: '/studio' } : { label: 'Collections', href: '/collections' },
@@ -198,7 +199,7 @@ export default async function ProductPage({ params }: Params) {
             {isPreview ? (
               <div className={styles.order}>
                 {!designArticle && <p className={styles.note}>This design is in development. Final materials, measurements and availability are pending.</p>}
-                <Link prefetch={false} href={designInquiryHref} className="shop-button mt-3">Ask about this design <span aria-hidden="true">↗</span></Link>
+                <Link prefetch={false} href={designInquiryHref} className="shop-button">Ask about this design <StoreIcon name="arrow-up-right" size={17} /></Link>
               </div>
             ) : (
               <ProductPurchase
@@ -212,41 +213,41 @@ export default async function ProductPage({ params }: Params) {
             <div className={styles.pieceDetails}>
               {!isPreview && <>
                 <ul aria-label="Order assurances" className={styles.assurances}>
-                  <li>{checkoutEnabled ? 'Secure Stripe Checkout' : 'Small-batch studio'}</li>
-                  <li>Gift-ready pouch included</li>
-                  <li>{shippingDestinationsLabel}</li>
+                  <li><StoreIcon name="check" size={16} />{checkoutEnabled ? 'Secure Stripe Checkout' : 'Small-batch studio'}</li>
+                  <li><StoreIcon name="gift" size={16} />Gift-ready pouch included</li>
+                  <li><StoreIcon name="truck" size={16} />{shippingDestinationsLabel}</li>
                 </ul>
                 <nav aria-label="Shopping information" className={styles.serviceLinks}>
                   <Link prefetch={false} href="/shipping#standard" className={styles.serviceRow}>
                     <span>Delivery</span>
                     <span className={styles.serviceDescription}>Standard {standardShippingLabel} · Free from {freeShippingFromLabel}</span>
-                    <span aria-hidden="true">↗</span>
+                    <StoreIcon name="arrow-up-right" size={16} />
                   </Link>
                   <Link prefetch={false} href={product.category === 'earrings' ? '/returns#return-exceptions' : '/returns#eligible-returns'} className={styles.serviceRow}>
                     <span>Returns</span>
                     <span className={styles.serviceDescription}>
                       {product.category === 'earrings' ? 'For defective earrings under our store policy' : `Request an eligible return within ${RETURN_WINDOW_DAYS} days`}
                     </span>
-                    <span aria-hidden="true">↗</span>
+                    <StoreIcon name="arrow-up-right" size={16} />
                   </Link>
                 </nav>
                 <div className={styles.specifications}>
                   {product.materials?.length ? (
                     <details open>
-                      <summary>{checkoutEnabled ? 'Materials & details' : 'Design materials & details'}</summary>
+                      <summary>{checkoutEnabled ? 'Materials & details' : 'Design materials & details'} <StoreIcon name="chevron-down" size={17} /></summary>
                       <ul>{product.materials.map((item) => <li key={item}>{materialDetail(item)}</li>)}</ul>
                     </details>
                   ) : null}
                   <section id="piece-fit" aria-labelledby="piece-fit-title" className={styles.fitPanel} tabIndex={-1}>
-                    <h2 id="piece-fit-title">Size &amp; fit</h2>
+                    <h2 id="piece-fit-title"><StoreIcon name="ruler" size={19} />Size &amp; fit</h2>
                     <p>{fit.note}</p>
                     <div className={styles.fitLinks}>
-                      <Link prefetch={false} href={fit.href}>{fit.label} <span aria-hidden="true">↗</span></Link>
+                      <Link prefetch={false} href={fit.href}>{fit.label} <StoreIcon name="arrow-up-right" size={15} /></Link>
                       <ProductMeasurementsLink piece={product.name} slug={slug} variant={variant} variants={product.variants} measurements={fit.measurements} />
                     </div>
                   </section>
                   <details>
-                    <summary>Care</summary>
+                    <summary>Care <StoreIcon name="chevron-down" size={17} /></summary>
                     {product.careNotes && <p>{product.careNotes}</p>}
                     <Link prefetch={false} href={`/blog/${care.slug}`} className={styles.careLink}>{care.label} <span aria-hidden="true">↗</span></Link>
                   </details>
@@ -267,7 +268,17 @@ export default async function ProductPage({ params }: Params) {
                   <h3 className="font-display text-xl text-ink">How to style it</h3>
                   <p>{designArticle.styling}</p>
                 </>) : product.craftStory?.split(/\n\n+/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {guide && <Link prefetch={false} href={`/blog/${guide.slug}`} className={styles.storyLink}>{guide.title} <span aria-hidden="true">↗</span></Link>}
+                {guide && (
+                  <Link prefetch={false} href={`/blog/${guide.slug}`} className={styles.storyLink}>
+                    {guideImage ? (
+                      <span className={styles.guidePhoto}>
+                        <Image src={guideImage.src} alt="" fill sizes="(max-width: 767px) 78px, 110px" />
+                      </span>
+                    ) : <StoreIcon name="book" size={20} />}
+                    <span>{guide.title}</span>
+                    <StoreIcon name="arrow-up-right" size={18} />
+                  </Link>
+                )}
               </div>
             </div>
           </section>

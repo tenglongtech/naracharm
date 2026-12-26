@@ -1,16 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { CartIcon } from './cart-icon';
+import { StoreIcon } from './store-icon';
+import styles from './site-header.module.css';
 import { LotusMark } from './lotus-mark';
 import { subscribeToCart, getLocalCart } from '@/lib/cart-local';
 import { freeShippingFromLabel, shippingDestinationsLabel } from '@/lib/store-policies';
 import { catalogHashPrefix } from '@/lib/catalog-location';
 import { siteConfig } from '@/lib/site-config';
 
-const NAV_LINKS = [
+const primaryLinks = [
   { href: '/shop', label: 'Shop All' },
   { href: '/collections/bracelets', label: 'Bracelets' },
   { href: '/collections/necklaces', label: 'Necklaces' },
@@ -21,11 +23,16 @@ const NAV_LINKS = [
   { href: '/blog', label: 'Journal' },
 ];
 
-export function SiteHeaderClient() {
-  const [menuOpen, setMenuOpen] = useState(false);
+const mobileLinks = [
+  { href: '/collections', label: 'Collections' },
+  { href: '/studio', label: 'Studio' },
+  { href: '/blog', label: 'The Nara Journal' },
+  { href: '/our-craft', label: 'Our Craft' },
+];
+
+export function SiteHeaderClient({ categories }: { categories: ReactNode }) {
   const [cartCount, setCartCount] = useState(0);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const mobileNav = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
 
   // 购物车数量来自 localStorage (client-only, 避免 SSR 不匹配)
@@ -35,9 +42,13 @@ export function SiteHeaderClient() {
   }, []);
 
   useEffect(() => {
-    if (menuOpen) mobileNav.current?.querySelector('a')?.focus();
-  }, [menuOpen]);
+    const desktop = window.matchMedia('(min-width: 1060px)');
+    const closeOnDesktop = () => { if (desktop.matches) menu.current?.close(); };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
 
+  const showCart = siteConfig.checkoutEnabled || cartCount > 0;
   const isActive = (href: string) => {
     if (href === '/collections') return pathname === '/collections';
     return pathname === href || pathname.startsWith(href + '/');
@@ -53,108 +64,79 @@ export function SiteHeaderClient() {
         if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
         main.focus();
       }} className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:bg-bg focus-visible:p-4">Skip to content</a>
-      {/* 公告栏 */}
-      <div className="bg-[#843d30] text-bg">
-        <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-2 text-[11px] tracking-wide md:text-xs">
-          <Link prefetch={false} href="/shipping" className="underline-offset-4 hover:underline focus-visible:outline-bg">{shippingDestinationsLabel} · Free from {freeShippingFromLabel}</Link>
-        </div>
+      <div className={styles.announcement}>
+        <Link prefetch={false} href="/shipping">
+          <StoreIcon name="truck" size={16} />
+          {shippingDestinationsLabel} · Free from {freeShippingFromLabel}
+        </Link>
       </div>
-
-      {/* 导航 */}
-      <header className="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur" onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !menuOpen) return;
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 md:py-5">
-          <button
-            type="button"
-            ref={menuButton}
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            className="-ml-2 flex min-h-11 min-w-11 items-center justify-center lg:hidden"
-          >
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              {menuOpen ? (
-                <>
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </>
-              ) : (
-                <>
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </>
-              )}
-            </svg>
+      <header className={styles.header}>
+        <div className={styles.bar} data-cart={showCart || undefined}>
+          <button type="button" className={styles.menuButton}
+            aria-label="Open menu" aria-controls="mobile-navigation" aria-haspopup="dialog"
+            onClick={() => menu.current?.showModal()}>
+            <StoreIcon name="menu" size={22} />
           </button>
-
-          <Link prefetch={false} href="/" className="flex items-center gap-2" aria-label="Nara Charm home">
-            <LotusMark className="h-7 w-7 text-brand" />
-            <span className="font-display text-2xl tracking-tight">
-              Nara <span className="text-brand">Charm</span>
-            </span>
+          <Link prefetch={false} href="/" className={styles.logo} aria-label="Nara Charm home">
+            <LotusMark size={32} />
+            <span>Nara Charm</span>
           </Link>
-
-          <nav className="hidden items-center gap-4 text-[13px] lg:flex xl:gap-5 xl:text-sm" aria-label="Primary">
-            {NAV_LINKS.map((l) => (
-              <Link
-                prefetch={false}
-                key={l.href}
-                href={l.href}
-                aria-current={pathname === l.href ? 'page' : undefined}
-                className={`relative py-1 transition-colors hover:text-brand ${
-                  isActive(l.href) ? 'text-brand' : ''
-                }`}
-              >
-                {l.label}
-                {isActive(l.href) && (
-                  <span className="absolute -bottom-0.5 left-0 right-0 h-px bg-brand" />
-                )}
+          <nav className={styles.primary} aria-label="Primary">
+            {primaryLinks.map(({ href, label }) => (
+              <Link key={href} prefetch={false} href={href}
+                data-active={isActive(href) || undefined}
+                aria-current={pathname === href ? 'page' : undefined}>
+                {label}
               </Link>
             ))}
           </nav>
-
-          <div className="flex items-center gap-1">
+          <div className={styles.actions}>
             <Link prefetch={false} href="/search" aria-label="Search" onClick={(event) => {
               if (pathname !== '/search' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               const field = document.getElementById('catalog-search-input');
               if (!field) return;
               event.preventDefault();
               field.focus();
-            }} className="flex min-h-11 min-w-11 items-center justify-center hover:text-brand"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></Link>
+            }}><StoreIcon name="search" size={21} /></Link>
             {siteConfig.customerServicesEnabled ? (
-              <Link prefetch={false} href="/account" aria-label="Account" className="flex min-h-11 min-w-11 items-center justify-center hover:text-brand"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></Link>
+              <Link prefetch={false} href="/account" aria-label="Account"><StoreIcon name="user" size={21} /></Link>
             ) : (
-              <Link prefetch={false} href="/account/wishlist" aria-label="Wishlist" className="flex min-h-11 min-w-11 items-center justify-center hover:text-brand">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20.5 4.6 13.1a4.65 4.65 0 0 1 6.6-6.55l.8.8.8-.8a4.65 4.65 0 0 1 6.6 6.55z" /></svg>
-              </Link>
+              <Link prefetch={false} href="/account/wishlist" aria-label="Wishlist"><StoreIcon name="heart" size={21} /></Link>
             )}
-            {(siteConfig.checkoutEnabled || cartCount > 0) && <CartIcon count={cartCount} />}
+            {showCart && <CartIcon count={cartCount} />}
           </div>
         </div>
-
-        <div id="mobile-navigation" hidden={!menuOpen} className="border-t border-border bg-bg lg:hidden">
-          <nav ref={mobileNav} className="mx-auto flex max-w-7xl flex-col px-4 py-2" aria-label="Mobile">
-            {NAV_LINKS.map((l) => (
-              <Link
-                prefetch={false}
-                key={l.href}
-                href={l.href}
-                aria-current={pathname === l.href ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`border-b border-border/60 py-3 text-sm transition-colors ${
-                  isActive(l.href) ? 'text-brand' : 'text-ink hover:text-brand'
-                }`}
-              >
-                {l.label}
+        <dialog ref={menu} id="mobile-navigation" className={styles.drawer}
+          aria-label="Main menu" onClick={(event) => {
+            if (event.target === event.currentTarget || (event.target instanceof Element && event.target.closest('a'))) {
+              menu.current?.close();
+            }
+          }}>
+          <div className={styles.drawerContent}>
+            <div className={styles.drawerTop}>
+              <button type="button" aria-label="Close menu" onClick={() => menu.current?.close()}>
+                <StoreIcon name="close" size={22} />
+              </button>
+              <Link href="/" prefetch={false} className={styles.logo}>
+                <LotusMark size={28} /> Nara Charm
               </Link>
-            ))}
-          </nav>
-        </div>
+            </div>
+            <nav aria-label="Mobile">
+              <Link className={styles.drawerLink} href="/shop" prefetch={false}>Shop all jewelry<StoreIcon name="arrow-right" /></Link>
+              <div className={styles.categories}>{categories}</div>
+              {mobileLinks.map(({ href, label }) => (
+                <Link key={href} prefetch={false} href={href} className={styles.drawerLink}
+                  aria-current={pathname === href ? 'page' : undefined}>
+                  {label}<StoreIcon name="chevron-right" size={17} />
+                </Link>
+              ))}
+              <div className={styles.assistance}>
+                <Link prefetch={false} href="/size-guide"><StoreIcon name="ruler" size={17} />Size guide</Link>
+                <Link prefetch={false} href="/contact"><StoreIcon name="mail" size={17} />Contact us</Link>
+              </div>
+            </nav>
+          </div>
+        </dialog>
       </header>
     </>
   );

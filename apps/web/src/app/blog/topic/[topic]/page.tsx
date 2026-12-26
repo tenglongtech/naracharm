@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
 import { Breadcrumb } from '@/components/breadcrumb';
-import { JournalList } from '@/components/journal-list';
+import { StoreIcon } from '@/components/store-icon';
+import { GuideThumbnail, JournalList } from '@/components/journal-list';
 import Image from '@/components/storefront-image';
 import { getArticlesByCategory } from '@/lib/blog-data';
 import { editorialArt } from '@/lib/editorial-art';
@@ -72,57 +73,56 @@ export default async function TopicPage({ params }: Params) {
   return (
     <>
       <SiteHeader />
-      <main id="main">
-        <div className="px-5 md:px-8" style={{ backgroundColor: entry.backdrop }}>
-          <div className="mx-auto max-w-4xl">
-            <Breadcrumb items={[{ label: 'The Nara Journal', href: '/blog' }, { label: entry.title }]} />
-            <div className="py-10 md:py-14">
-              <h1 className="font-display text-5xl leading-tight tracking-tight md:text-7xl">{entry.title}</h1>
-              <p className="mt-4 max-w-2xl leading-7 text-muted">{entry.description}</p>
-            </div>
-          </div>
-        </div>
-        <div className="mx-auto max-w-[960px] px-5 py-8 md:px-8 md:py-12">
-          {featured && (
-            <article className="mb-10 grid items-center overflow-hidden border border-border bg-surface sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-              <figure className="relative aspect-[3/2] min-h-[220px] w-full self-stretch overflow-hidden bg-bg">
-                <Image src={art.src} alt={art.alt} fill preload sizes="(max-width: 639px) 92vw, (max-width: 960px) 50vw, 490px" className="object-cover" />
-              </figure>
-              <div className="px-5 py-6 sm:px-8 sm:py-9">
-                <h2 className="font-display text-3xl leading-tight tracking-tight text-ink">
-                  <Link href={`/blog/${featured.slug}`} className="underline-offset-4 hover:text-brand hover:underline">{featured.title} <span aria-hidden="true" className="text-lg text-brand">↗</span></Link>
-                </h2>
-                <p className="mt-3 max-w-prose text-sm leading-6 text-muted">{featured.description}</p>
-                <p className="mt-3 text-xs text-muted">{featured.readingTime}</p>
+      <main id="main" className="mx-auto w-[min(calc(100%-2*var(--site-gutter)),1040px)] pb-12 md:pb-16">
+        <Breadcrumb items={[{ label: 'The Nara Journal', href: '/blog' }, { label: entry.title }]} />
+        <header className="py-7 md:py-11">
+          <h1 className="text-[clamp(2.35rem,6vw,4.5rem)] leading-[1.04] font-normal tracking-[-0.045em] text-balance">{entry.title}</h1>
+          <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-muted md:text-base">{entry.description}</p>
+        </header>
+        {featured && (
+          <article>
+            <Link href={`/blog/${featured.slug}`} className="group grid items-center gap-4 sm:grid-cols-[1.08fr_1fr] sm:gap-7 lg:gap-12">
+              <div className="relative aspect-[1.65] overflow-hidden bg-surface sm:aspect-[1.35] lg:aspect-[1.5]">
+                <Image src={art.src} alt={art.alt} fill preload sizes="(max-width: 639px) 92vw, (max-width: 1160px) 46vw, 520px" className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" />
               </div>
-            </article>
-          )}
-          {tasks.length > 0 && (
-            <section aria-labelledby="topic-tasks-title" className="mb-12 border-y border-border py-6 md:py-8">
-              <h2 id="topic-tasks-title" className="mb-4 font-display text-3xl">{taskGroup.heading}</h2>
-              <ul className="grid gap-3 md:grid-cols-3">
-                {tasks.map(({ article, label }) => (
-                  <li key={article.slug}>
-                    <Link href={`/blog/${article.slug}`} className="group block h-full border-t-2 border-brand bg-surface p-4 md:p-5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-display text-xl leading-tight group-hover:text-brand">{label}</h3>
-                        <span aria-hidden="true" className="text-brand">↗</span>
-                      </div>
-                      <p className="mt-2 text-sm leading-6 text-muted">{article.description}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <section>
-            <h2 className="mb-5 font-display text-3xl">{featured ? 'More guides' : 'Guides'}</h2>
-            <JournalList articles={more} />
+              <div>
+                <div className="flex items-baseline gap-3">
+                  <h2 className="text-[clamp(1.625rem,3vw,2.625rem)] leading-[1.12] font-normal tracking-[-0.035em] text-pretty group-hover:text-brand">{featured.title}</h2>
+                  <StoreIcon name="arrow-up-right" className="shrink-0 text-brand" />
+                </div>
+                <p className="mt-3 max-w-prose text-sm leading-6 text-muted md:text-base">{featured.description}</p>
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-muted"><StoreIcon name="clock" size={14} />{featured.readingTime}</p>
+              </div>
+            </Link>
+          </article>
+        )}
+        {tasks.length > 0 && (
+          <section aria-labelledby="topic-tasks-title" className="mt-9 border-t border-border pt-7 md:mt-12 md:pt-9">
+            <h2 id="topic-tasks-title" className="mb-5 text-[clamp(1.75rem,3.25vw,2.5rem)] leading-tight font-normal tracking-tight">{taskGroup.heading}</h2>
+            <ul className="grid gap-5 md:grid-cols-3 md:gap-7">
+              {tasks.map(({ article, label }) => (
+                <li key={article.slug}>
+                  <Link href={`/blog/${article.slug}`} className="group flex items-start gap-4 md:block">
+                    <GuideThumbnail article={article} className="aspect-square w-[27%] shrink-0 md:mb-4 md:aspect-[1.65] md:w-full" sizes="(max-width: 767px) 25vw, (max-width: 1160px) 29vw, 330px" />
+                    <div>
+                      <h3 className="text-xl leading-tight font-normal tracking-tight text-pretty group-hover:text-brand md:text-2xl">{label}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{article.description}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
-          <nav aria-label="Other journal topics" className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm text-brand">
-            {JOURNAL_TOPICS.filter(({ slug }) => slug !== topic).map(({ slug, title }) => <Link key={slug} href={`/blog/topic/${slug}`} className="underline underline-offset-4">{title}</Link>)}
-          </nav>
-        </div>
+        )}
+        <section className="mt-10 md:mt-14">
+          <h2 className="mb-5 text-[clamp(1.75rem,3.25vw,2.5rem)] leading-tight font-normal tracking-tight">{featured ? 'More guides' : 'Guides'}</h2>
+          <JournalList articles={more} />
+        </section>
+        <nav aria-label="Other journal topics" className="mt-7 flex flex-wrap gap-x-6 text-sm text-brand">
+          {JOURNAL_TOPICS.filter(({ slug }) => slug !== topic).map(({ slug, title }) => (
+            <Link key={slug} href={`/blog/topic/${slug}`} className="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:underline">{title} <StoreIcon name="arrow-up-right" size={15} /></Link>
+          ))}
+        </nav>
       </main>
       <SiteFooter />
     </>
