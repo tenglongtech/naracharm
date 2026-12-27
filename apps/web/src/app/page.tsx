@@ -123,7 +123,7 @@ export default async function HomePage() {
                 <li key={article.slug}>
                   <Link prefetch={false} href={`/blog/${article.slug}`} className={styles.guideLink}>
                     <div className={styles.guideThumb}><Image src={image} alt="" fill sizes="(max-width: 699px) 32vw, (max-width: 1440px) 30vw, 412px" /></div>
-                    <div className={styles.guideCopy}>
+                    <div>
                       <div className={styles.guideMeta}>
                         <span>{article.category}</span>
                         <span><StoreIcon name="clock" size={14} />{article.readingTime}</span>
@@ -175,7 +175,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {collectionFeatures.length > 0 && <section className={`${styles.shell} ${styles.section} ${styles.collections}`} aria-labelledby="home-collections">
+        {collectionFeatures.length > 0 && <section className={`${styles.shell} ${styles.section}`} aria-labelledby="home-collections">
           <div className={styles.sectionHeading}>
             <h2 id="home-collections">Collections</h2>
             <Link prefetch={false} href="/collections" className={styles.textLink}>View all <StoreIcon name="arrow-right" size={17} /></Link>
@@ -204,7 +204,7 @@ export default async function HomePage() {
 
         <section className={styles.studio}>
           <div className={`${styles.shell} ${styles.studioLayout}`}>
-            <figure className={styles.studioFigure}>
+            <figure>
               <div className={styles.studioFrame}>
                 <Image src="/editorial/cord-and-silver.webp" alt="Coiled crimson braided silk cord, a hammered sterling silver lotus bead, a turquoise cabochon and brass tweezers on cotton paper" fill sizes="(max-width: 767px) 100vw, (max-width: 1450px) 54vw, 740px" className="object-cover" />
               </div>
@@ -229,13 +229,11 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <div className={styles.help}>
-          <nav aria-label="Shopping help" className={`${styles.shell} ${styles.helpLinks}`}>
-            <Link prefetch={false} href="/gift-guide"><StoreIcon name="gift" size={23} />Choose a jewelry gift <StoreIcon name="arrow-up-right" size={17} /></Link>
-            <Link prefetch={false} href="/size-guide"><StoreIcon name="ruler" size={23} />Find your fit <StoreIcon name="arrow-up-right" size={17} /></Link>
-            <Link prefetch={false} href="/shipping"><StoreIcon name="truck" size={23} />Check delivery options <StoreIcon name="arrow-up-right" size={17} /></Link>
-          </nav>
-        </div>
+        <nav aria-label="Shopping help" className={`${styles.shell} ${styles.helpLinks}`}>
+          <Link prefetch={false} href="/gift-guide"><StoreIcon name="gift" size={23} />Choose a jewelry gift <StoreIcon name="arrow-up-right" size={17} /></Link>
+          <Link prefetch={false} href="/size-guide"><StoreIcon name="ruler" size={23} />Find your fit <StoreIcon name="arrow-up-right" size={17} /></Link>
+          <Link prefetch={false} href="/shipping"><StoreIcon name="truck" size={23} />Check delivery options <StoreIcon name="arrow-up-right" size={17} /></Link>
+        </nav>
         <NewsletterSection />
       </main>
       <SiteFooter />

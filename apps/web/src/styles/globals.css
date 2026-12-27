@@ -63,6 +63,10 @@ h3,
 }
 
 @layer components {
+  .store-shell {
+    width: min(100% - 2 * var(--site-gutter), var(--site-width));
+    margin-inline: auto;
+  }
   .eyebrow { @apply text-[10px] font-medium uppercase tracking-[0.22em] text-brand; }
   .section-wrap { @apply mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20; }
   .section-heading { @apply flex flex-wrap items-end justify-between gap-5; }

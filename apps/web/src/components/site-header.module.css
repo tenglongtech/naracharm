@@ -159,7 +159,7 @@
 }
 
 @media (max-width: 365px) {
-  .bar { grid-template-columns: auto 1fr auto; }
+  .bar[data-cart] { grid-template-columns: auto 1fr auto; }
   .bar .logo { margin-inline: auto; font-size: 1.22rem; }
   .bar[data-cart] .logo svg { display: none; }
 }

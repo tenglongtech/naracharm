@@ -1,8 +1,3 @@
-.shell {
-  width: min(100% - 2 * var(--site-gutter), 1280px);
-  margin-inline: auto;
-}
-
 .hero {
   color: var(--series-ink);
   background: var(--series-paper);
@@ -47,10 +42,6 @@
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
-}
-
-.primaryLink,
-.textLink {
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -69,8 +60,7 @@
 }
 
 .primaryLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+  background: var(--brand-hover);
 }
 
 .artwork {

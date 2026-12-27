@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { StoreIcon } from './store-icon';
 import { addReadingEntry } from '@/lib/reading-metrics';
 import { siteConfig } from '@/lib/site-config';
 
@@ -57,15 +58,14 @@ export default function NewsletterSection() {
   }
 
   return (
-    <section aria-labelledby="newsletter-title" className="border-t border-border bg-[#efe7da] text-ink">
-      <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 py-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-12 md:px-8 md:py-16">
+    <section aria-labelledby="newsletter-title" className="border-t border-border bg-surface text-ink">
+      <div className="store-shell grid items-center gap-5 py-9 md:grid-cols-[1.15fr_1fr] md:gap-10 md:py-14">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">Studio Dispatch</p>
-          <h2 id="newsletter-title" className="mt-2 font-display text-3xl leading-tight tracking-tight md:text-4xl">
-            Small-batch releases &amp; craft notes.
+          <h2 id="newsletter-title" className="font-display text-3xl leading-tight tracking-tight md:text-4xl">
+            Letters from the studio
           </h2>
           <p className="mt-2.5 max-w-lg text-sm leading-6 text-muted">
-            Receive occasional notes when new pieces move from studio study to finished stock, alongside material and care guides.
+            New designs, notes on materials and practical tips for caring for your jewelry.
           </p>
         </div>
 
@@ -73,11 +73,12 @@ export default function NewsletterSection() {
           {status === 'done' ? (
             <div role="status" className="border border-border bg-bg px-5 py-4 text-sm leading-6 text-ink">
               <p className="font-medium text-brand">You’re on the studio list.</p>
-              <p className="mt-1 text-muted">We’ll write only when new pieces or studio dispatches are ready.</p>
+              <p className="mt-1 text-muted">Thanks for signing up.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-2.5">
-              <div className="flex flex-col gap-2.5 sm:flex-row">
+              <div className="flex items-center gap-2 border-b border-muted focus-within:border-brand">
+                <StoreIcon name="mail" size={19} className="shrink-0 text-muted" />
                 <label htmlFor="newsletter-email" className="sr-only">Email address</label>
                 <input
                   id="newsletter-email"
@@ -87,18 +88,18 @@ export default function NewsletterSection() {
                     setEmail(event.target.value);
                     if (status === 'error') setStatus('idle');
                   }}
-                  placeholder="Enter your email"
+                  placeholder="Email address"
                   required
                   maxLength={254}
                   autoComplete="email"
-                  className="min-h-12 flex-1 border border-border bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/65 focus:border-brand focus:outline-none"
+                  className="min-h-12 min-w-0 flex-1 bg-transparent px-1 py-3 text-base text-ink placeholder:text-muted focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#873e34] px-6 py-3 text-sm font-semibold text-bg transition-colors hover:bg-[#632d26] disabled:opacity-60"
+                  className="inline-flex min-h-12 shrink-0 items-center gap-2 text-sm font-semibold text-brand hover:text-ink disabled:opacity-60"
                 >
-                  {status === 'submitting' ? 'Joining…' : 'Join the list'} <span aria-hidden="true">→</span>
+                  {status === 'submitting' ? 'Joining…' : 'Join the list'} <StoreIcon name="arrow-right" size={18} />
                 </button>
               </div>
               {status === 'error' ? (
@@ -108,7 +109,7 @@ export default function NewsletterSection() {
                 </p>
               ) : (
                 <p className="text-xs text-muted">
-                  Occasional dispatches only. See our{' '}
+                  Occasional emails. See our{' '}
                   <Link prefetch={false} href="/privacy" className="underline underline-offset-4 hover:text-brand">privacy policy</Link>.
                 </p>
               )}

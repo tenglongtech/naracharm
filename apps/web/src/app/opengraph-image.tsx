@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { LotusMark } from '@/components/lotus-mark';
 
 export const dynamic = 'force-static';
 
@@ -21,26 +22,12 @@ export default async function Image() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #FAF7F1 0%, #F3EDE2 100%)',
+          background: 'linear-gradient(135deg, #FBF8F2 0%, #F2EBDF 100%)',
           fontFamily: 'Georgia, serif',
-          color: '#3A2E2B',
+          color: '#302822',
         }}
       >
-        {/* 莲花 (简化 SVG) */}
-        <svg
-          width="120"
-          height="120"
-          viewBox="0 0 100 100"
-          fill="none"
-          stroke="#C4745A"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M 50 90 C 30 70 20 50 20 35 C 30 25 40 28 50 40 C 60 28 70 25 80 35 C 80 50 70 70 50 90 Z" />
-          <path d="M 50 75 C 38 60 32 45 32 32 C 38 27 45 30 50 38 C 55 30 62 27 68 32 C 68 45 62 60 50 75 Z" />
-          <line x1="50" y1="90" x2="50" y2="20" />
-        </svg>
+        <LotusMark size={120} stroke="#803e32" />
         {/* 品牌名 */}
         <div
           style={{
@@ -57,7 +44,7 @@ export default async function Image() {
           style={{
             width: 80,
             height: 2,
-            background: '#D4AF37',
+            background: '#d9b98b',
             marginTop: 24,
             marginBottom: 24,
           }}
@@ -67,7 +54,7 @@ export default async function Image() {
           style={{
             fontSize: 28,
             fontStyle: 'italic',
-            color: '#6B4F47',
+            color: '#695b4f',
             letterSpacing: '2px',
           }}
         >
@@ -76,7 +63,7 @@ export default async function Image() {
         <div
           style={{
             fontSize: 18,
-            color: '#6B4F47',
+            color: '#695b4f',
             marginTop: 12,
             letterSpacing: '4px',
           }}

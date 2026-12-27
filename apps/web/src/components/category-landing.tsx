@@ -14,10 +14,8 @@ import styles from './category-landing.module.css';
 export function CategoryLanding({ category, products }: { category: Category; products: ProductCard[] }) {
   const { slug, name, heroSubtitle, seoDescription } = category;
   const { tone, image, guides } = CATEGORY_EDITORIAL[slug];
-  const leadingGuideArt = editorialArt(guides[0]) ?? {
-    src: '/editorial/nara-bracelet-cord-care.webp',
-    alt: 'Cord and knot between two bracelet beads',
-  };
+  const leadingGuideArt = guides[0] && (editorialArt(guides[0])?.src
+    ?? (guides[0].slug === 'how-to-read-a-bracelet-closure' ? '/editorial/nara-bracelet-cord-care.webp' : undefined));
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -37,7 +35,7 @@ export function CategoryLanding({ category, products }: { category: Category; pr
     <main id="main" className={tones.tone} data-tone={tone}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
       <header className={styles.hero}>
-        <div className={styles.shell}>
+        <div className="store-shell">
           <Breadcrumb items={[{ label: 'Collections', href: '/collections' }, { label: name }]} />
           <div className={styles.spread}>
             <div className={styles.heroCopy}>
@@ -57,7 +55,7 @@ export function CategoryLanding({ category, products }: { category: Category; pr
 
       <CategoryNavigation current={slug} />
 
-      <div className={`${styles.shell} ${styles.layout}`}>
+      <div className={`store-shell ${styles.layout}`}>
         <section id="category-pieces" aria-labelledby="category-pieces-title" tabIndex={-1}>
           <div className={styles.piecesHeading}>
             <h2 id="category-pieces-title">Shop {name.toLowerCase()}</h2>
@@ -84,9 +82,9 @@ export function CategoryLanding({ category, products }: { category: Category; pr
             {guides.map(({ slug: guide, label, note }, index) => (
               <li key={guide}>
                 <Link prefetch={false} href={`/blog/${guide}`} className={styles.guideLink}>
-                  {index === 0 && (
+                  {index === 0 && leadingGuideArt && (
                     <span className={styles.guideImage}>
-                      <Image src={leadingGuideArt.src} alt="" fill sizes="(max-width: 639px) 90vw, (max-width: 979px) 44vw, 308px" />
+                      <Image src={leadingGuideArt} alt="" fill sizes="(max-width: 639px) 90vw, (max-width: 979px) 44vw, 308px" />
                     </span>
                   )}
                   <span className={styles.guideLabel}>{label} <StoreIcon name="arrow-up-right" size={16} /></span>

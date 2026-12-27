@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { StoreIcon } from './store-icon';
 import { addReadingEntry } from '@/lib/reading-metrics';
 import { useRef, useState, type FormEvent } from 'react';
 
@@ -85,7 +86,7 @@ export function ContactComposer({ email, supportEmail, submitOnline }: { email: 
     window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  const input = 'mt-2 w-full rounded-sm border border-border bg-bg p-3 text-sm';
+  const input = 'mt-1.5 block min-h-12 w-full rounded-sm border border-border bg-white/55 p-3 text-sm font-normal focus:border-brand';
   if (reference) {
     return (
       <section className="mt-8 space-y-3 rounded-sm border border-border bg-surface p-5 sm:p-7" role="status"
@@ -102,7 +103,7 @@ export function ContactComposer({ email, supportEmail, submitOnline }: { email: 
     );
   }
   return (
-    <form onSubmit={compose} method="post" aria-busy={sending} className="mt-8 space-y-4 rounded-sm border border-border bg-surface p-5 sm:p-7">
+    <form onSubmit={compose} method="post" aria-busy={sending} className="min-w-0 space-y-4 md:space-y-5">
       <label className="block text-sm font-medium">Topic
         <select name="topic" aria-label="Topic" value={selectedTopic} onChange={(event) => setTopicDraft({ params, value: event.target.value })} className={input}>
           {Object.entries(topics).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
@@ -123,8 +124,9 @@ export function ContactComposer({ email, supportEmail, submitOnline }: { email: 
       {submitOnline && <div hidden>
         <label>Leave this field empty<input name="website" autoComplete="off" tabIndex={-1} /></label>
       </div>}
-      <button type="submit" disabled={sending} className="shop-button">
-        {submitOnline ? sending ? 'Sending…' : 'Send inquiry' : 'Open email draft ↗'}
+      <button type="submit" disabled={sending} className="shop-button w-full gap-3 py-3 sm:w-fit">
+        <StoreIcon name="mail" size={18} />
+        {submitOnline ? sending ? 'Sending…' : 'Send inquiry' : 'Open email draft'}
       </button>
       {error && <p role="alert" className="text-sm text-ink">{error}</p>}
       <p className="text-xs leading-5 text-muted">{submitOnline ? <>

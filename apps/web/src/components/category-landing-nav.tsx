@@ -6,7 +6,7 @@ import styles from './category-landing.module.css';
 export function CategoryNavigation({ current }: { current?: CategorySlug }) {
   return (
     <nav aria-label="Shop by category" className={styles.categoryBar}>
-      <ul className={styles.shell}>
+      <ul className="store-shell">
         {CATEGORIES.map(({ slug, name }) => (
           <li key={slug}>
             <Link prefetch={false} href={`/collections/${slug}`} aria-current={current === slug ? 'page' : undefined}>

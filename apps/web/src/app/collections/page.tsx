@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 import Link from 'next/link';
 import Image from '@/components/storefront-image';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
-import { StudioCollectionGrid } from '@/components/studio-collections';
+import { originalStudioEdit, StudioCollectionGrid } from '@/components/studio-collections';
 import { CategoryNavigation } from '@/components/category-landing-nav';
 import { StoreIcon } from '@/components/store-icon';
 import { COLLECTION_EDITORIALS } from '@/lib/collection-editorials';
@@ -43,7 +43,7 @@ export default async function CollectionsIndexPage() {
     ...features.map(({ slug, title }) => ({ name: title, slug })),
     ...directory,
     ...STUDIO_SERIES,
-    { slug: 'studio-edit', name: 'Original Studio Edit' },
+    originalStudioEdit,
   ];
   const schema = {
     '@context': 'https://schema.org',
@@ -62,7 +62,7 @@ export default async function CollectionsIndexPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
       <SiteHeader />
-      <main id="main" className={styles.index}>
+      <main id="main">
         <header className={styles.hero}>
           <div className={styles.heroCopy}>
             <h1>Jewelry <em>collections</em></h1>
@@ -80,7 +80,7 @@ export default async function CollectionsIndexPage() {
         <CategoryNavigation />
 
         {shopCollections.length > 0 && (
-          <section id="shop-collections" aria-labelledby="shop-collections-title" className={`${styles.shell} ${styles.section}`} tabIndex={-1}>
+          <section id="shop-collections" aria-labelledby="shop-collections-title" className={`store-shell ${styles.section}`} tabIndex={-1}>
             <div className={styles.sectionHeading}>
               <h2 id="shop-collections-title">Shop collections</h2>
               <Link prefetch={false} href="/shop" className={styles.textLink}>Shop all jewelry <StoreIcon name="arrow-up-right" size={17} /></Link>
@@ -132,7 +132,7 @@ export default async function CollectionsIndexPage() {
         )}
 
         <section id="design-collections" aria-labelledby="design-collections-title" className={styles.studio} tabIndex={-1}>
-          <div className={`${styles.shell} ${styles.section}`}>
+          <div className={`store-shell ${styles.section}`}>
             <div className={styles.sectionHeading}>
               <h2 id="design-collections-title">Studio designs</h2>
               <Link prefetch={false} href="/studio" className={styles.textLink}>Visit the studio <StoreIcon name="arrow-up-right" size={17} /></Link>

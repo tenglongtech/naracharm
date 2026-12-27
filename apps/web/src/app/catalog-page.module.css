@@ -111,6 +111,18 @@
   }
 }
 
+@media (max-width: 420px) {
+  .categories a {
+    font-size: clamp(.6875rem, 3vw, .75rem);
+    letter-spacing: -.02em;
+  }
+}
+
+@media (max-width: 380px) {
+  .categories { grid-template-columns: 1.24fr 1fr 1fr 1fr; }
+  .categoryPhoto { aspect-ratio: auto; height: 18vw; }
+}
+
 @media (min-width: 1120px) {
   .categories a svg {
     display: block;

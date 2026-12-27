@@ -19,10 +19,10 @@ export default async function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#FAF7F1',
+          background: '#FBF8F2',
         }}
       >
-        <LotusMark size={26} stroke="#9a503b" />
+        <LotusMark size={26} stroke="#803e32" />
       </div>
     ),
     { ...size }

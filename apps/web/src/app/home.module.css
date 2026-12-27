@@ -253,6 +253,7 @@
   justify-content: center;
   gap: .42rem;
   min-height: 44px;
+  text-align: center;
   font-size: clamp(.6875rem, 2.95vw, .875rem);
   font-weight: 480;
 }
@@ -370,6 +371,11 @@
   .sectionHeading h2 { font-size: clamp(1.55rem, 7.8vw, 1.85rem); }
   .sectionHeading { column-gap: .45rem; }
   .sectionHeading .textLink { font-size: .75rem; gap: .25rem; }
+}
+
+@media (max-width: 340px) {
+  .heroLinks .primaryLink svg { display: none; }
+  .categoryNav { grid-template-columns: 1.25fr 1fr 1fr .9fr; }
 }
 
 @media (min-width: 700px) {

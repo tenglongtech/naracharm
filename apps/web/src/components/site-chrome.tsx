@@ -33,7 +33,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-pine text-bg [&_a:focus-visible]:outline-bg">
-      <div className="mx-auto grid w-[min(100%-2*var(--site-gutter),1280px)] grid-cols-2 gap-x-5 gap-y-8 py-10 lg:grid-cols-[1.35fr_1fr_1fr_1.2fr] lg:gap-12 lg:py-16">
+      <div className="store-shell grid grid-cols-2 gap-x-5 gap-y-8 py-10 lg:grid-cols-[1.35fr_1fr_1fr_1.2fr] lg:gap-12 lg:py-16">
         <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-2">
             <LotusMark className="h-7 w-7 text-gold" />

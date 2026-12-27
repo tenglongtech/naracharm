@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
 import { serializeJsonLd } from '@/lib/seo';
 import styles from './order-policy.module.css';
+import { StoreIcon } from './store-icon';
 
 const links = [
-  { label: 'Shipping', path: '/shipping' },
-  { label: 'Returns', path: '/returns' },
-  { label: 'FAQs', path: '/faq' },
-];
+  { label: 'Shipping', path: '/shipping', icon: 'truck' },
+  { label: 'Returns', path: '/returns', icon: 'returns' },
+  { label: 'FAQs', path: '/faq', icon: 'help' },
+] as const;
 
 export function OrderPolicyPage({ path, title, intro, updated, schema, children }: {
   path: '/shipping' | '/returns' | '/faq';
@@ -26,7 +27,7 @@ export function OrderPolicyPage({ path, title, intro, updated, schema, children 
         <header className={styles.hero}>
           <div className={styles.shell}>
             <nav aria-label="Order policies" className={styles.navigation}>
-              {links.map((link) => <Link key={link.path} href={link.path} aria-current={link.path === path ? 'page' : undefined}>{link.label}</Link>)}
+              {links.map((link) => <Link key={link.path} href={link.path} aria-current={link.path === path ? 'page' : undefined}><StoreIcon name={link.icon} size={17} />{link.label}</Link>)}
             </nav>
             <h1>{title}</h1>
             <p>{intro}</p>
